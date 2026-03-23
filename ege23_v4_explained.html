@@ -1,0 +1,1733 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#090d18">
+<title>ЕГЭ-23 Конституция РФ</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;900&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#090d18;--s1:#0f1624;--s2:#172035;--s3:#1e2a42;
+  --b1:#273350;--b2:#3a4e72;
+  --gold:#f0b429;--gold2:#ffd166;--goldA:rgba(240,180,41,.12);
+  --blue:#5b9cf6;--blueA:rgba(91,156,246,.12);
+  --green:#22d3a0;--greenA:rgba(34,211,160,.12);
+  --red:#f87171;--redA:rgba(248,113,113,.1);
+  --orange:#fb923c;--purple:#a78bfa;--purpleA:rgba(167,139,250,.12);
+  --text:#e2e8f4;--t2:#7a93b8;--t3:#3d526e;
+  --r:14px;--r2:10px;--r3:8px;
+  --nav-h:62px;--hdr-h:52px;
+  --safe-b:env(safe-area-inset-bottom,0px);
+  --safe-t:env(safe-area-inset-top,0px);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{height:100%;font-size:16px}
+body{
+  font-family:'Manrope',sans-serif;background:var(--bg);color:var(--text);
+  min-height:100%;overflow-x:hidden;
+  padding-bottom:calc(var(--nav-h) + var(--safe-b));
+  padding-top:calc(var(--hdr-h) + var(--safe-t));
+}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 80% 50% at 90% 0%,rgba(91,156,246,.06),transparent 55%),radial-gradient(ellipse 60% 70% at 0% 100%,rgba(240,180,41,.05),transparent 55%);pointer-events:none;z-index:0}
+
+/* ─── HEADER ─── */
+#hdr{
+  position:fixed;top:0;left:0;right:0;z-index:300;
+  height:calc(var(--hdr-h) + var(--safe-t));
+  padding-top:var(--safe-t);
+  background:rgba(9,13,24,.95);border-bottom:1px solid var(--b1);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  display:flex;align-items:center;gap:10px;padding-left:16px;padding-right:16px;
+}
+.logo{font-family:'Unbounded',sans-serif;font-size:.82rem;font-weight:900;color:var(--gold)}
+.xp-wrap{flex:1;min-width:0}
+.xp-meta{display:flex;justify-content:space-between;font-size:.6rem;color:var(--t2);margin-bottom:3px;font-family:'JetBrains Mono',monospace;white-space:nowrap}
+.xp-bar{height:3px;background:var(--b1);border-radius:2px;overflow:hidden}
+.xp-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:2px;transition:width .6s cubic-bezier(.4,0,.2,1)}
+.hdr-right{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.hstat{display:flex;align-items:center;gap:3px;font-size:.72rem;font-family:'JetBrains Mono',monospace;font-weight:600}
+.hstat .v{color:var(--gold)}
+
+/* ─── BOTTOM NAV ─── */
+#bnav{
+  position:fixed;bottom:0;left:0;right:0;z-index:300;
+  height:calc(var(--nav-h) + var(--safe-b));
+  padding-bottom:var(--safe-b);
+  background:rgba(9,13,24,.97);border-top:1px solid var(--b1);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  display:flex;align-items:stretch;
+}
+.bnav-item{
+  flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:3px;cursor:pointer;border:none;background:transparent;
+  color:var(--t3);transition:color .18s;min-height:44px;
+  font-family:'Manrope',sans-serif;
+}
+.bnav-item.active{color:var(--gold)}
+.bnav-item .bni{font-size:1.25rem;line-height:1}
+.bnav-item .bnl{font-size:.6rem;font-weight:600;letter-spacing:.02em}
+.bnav-dot{width:4px;height:4px;border-radius:50%;background:var(--red);position:absolute;top:8px;right:calc(50% - 14px)}
+
+/* ─── MAIN ─── */
+#app{position:relative;z-index:1;max-width:680px;margin:0 auto;padding:20px 14px 8px}
+.screen{display:none}.screen.active{display:block}
+
+/* ─── DASHBOARD ─── */
+.dash-hero{padding:8px 0 20px;text-align:center}
+.dash-title{font-family:'Unbounded',sans-serif;font-size:clamp(1.3rem,6vw,2rem);font-weight:900;color:var(--gold);line-height:1.15;margin-bottom:8px}
+.dash-sub{color:var(--t2);font-size:.82rem;line-height:1.6;max-width:380px;margin:0 auto}
+.sg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}
+.sc{background:var(--s1);border:1px solid var(--b1);border-radius:var(--r2);padding:12px 8px;text-align:center}
+.sc .n{font-family:'Unbounded',sans-serif;font-size:1.4rem;font-weight:900}
+.sc .l{font-size:.6rem;color:var(--t2);margin-top:3px;text-transform:uppercase;letter-spacing:.05em}
+.mg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mc{background:var(--s1);border:1px solid var(--b1);border-radius:var(--r);padding:16px 14px;cursor:pointer;transition:all .2s;position:relative;overflow:hidden;-webkit-user-select:none;user-select:none}
+.mc:active{transform:scale(.97);background:var(--s2)}
+.mc .mi{font-size:1.5rem;margin-bottom:8px}
+.mc .mt{font-weight:700;font-size:.85rem;margin-bottom:4px;line-height:1.3}
+.mc .md{font-size:.7rem;color:var(--t2);line-height:1.45}
+.mc .mb{display:inline-block;margin-top:8px;padding:2px 9px;border-radius:10px;font-size:.58rem;font-weight:700;font-family:'JetBrains Mono',monospace;letter-spacing:.04em}
+.mb-g{background:var(--goldA);color:var(--gold)}
+.mb-b{background:var(--blueA);color:var(--blue)}
+.mb-gr{background:var(--greenA);color:var(--green)}
+.mb-r{background:var(--redA);color:var(--red)}
+.mb-p{background:var(--purpleA);color:var(--purple)}
+
+/* ─── SECTION HEADER ─── */
+.sh{display:flex;align-items:center;gap:10px;margin-bottom:16px;position:sticky;top:calc(var(--hdr-h) + var(--safe-t) + 12px);z-index:10;background:var(--bg);padding:4px 0 8px}
+.bk{width:38px;height:38px;min-width:38px;border-radius:50%;border:1px solid var(--b1);background:var(--s1);color:var(--t2);font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .18s}
+.bk:active{background:var(--s2);color:var(--gold)}
+.st{font-family:'Unbounded',sans-serif;font-size:.95rem;font-weight:700;color:var(--gold);flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ss{font-family:'JetBrains Mono',monospace;font-size:.68rem;color:var(--t2);flex-shrink:0}
+
+/* ─── BROWSE ─── */
+.search-wrap{position:relative;margin-bottom:12px}
+.sinp{width:100%;padding:12px 14px 12px 40px;border-radius:var(--r2);border:1px solid var(--b1);background:var(--s1);color:var(--text);font-family:'Manrope',sans-serif;font-size:1rem;outline:none;transition:border-color .18s;-webkit-appearance:none}
+.sinp:focus{border-color:var(--gold)}
+.sic{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--t3);font-size:.9rem;pointer-events:none}
+.fr{display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;margin-bottom:12px}
+.fr::-webkit-scrollbar{display:none}
+.fb{padding:7px 14px;border-radius:20px;border:1px solid var(--b1);background:var(--s1);color:var(--t2);font-size:.75rem;cursor:pointer;transition:all .18s;font-family:'Manrope',sans-serif;font-weight:600;white-space:nowrap;flex-shrink:0}
+.fb.active{background:var(--gold);color:#090d18;border-color:var(--gold)}
+
+/* browse item */
+.bi{background:var(--s1);border:1px solid var(--b1);border-radius:var(--r);margin-bottom:10px;overflow:hidden;cursor:pointer;transition:border-color .18s}
+.bi:active{background:var(--s2)}
+.bi.known{border-left:3px solid var(--green)}
+.bi-top{display:flex;align-items:flex-start;gap:8px;padding:14px}
+.bnum{font-family:'JetBrains Mono',monospace;font-size:.6rem;color:var(--t3);flex-shrink:0;margin-top:3px}
+.bq{font-size:.85rem;font-weight:700;color:var(--text);flex:1;line-height:1.4}
+.bcat{font-size:.6rem;color:var(--t3);flex-shrink:0;margin-top:3px}
+.bchev{font-size:.8rem;color:var(--t3);flex-shrink:0;transition:transform .25s;margin-top:2px}
+.bi.open .bchev{transform:rotate(180deg)}
+.bexp{max-height:0;overflow:hidden;transition:max-height .38s cubic-bezier(.4,0,.2,1)}
+.bexp.open{max-height:1000px}
+.bexp-inner{padding:0 14px 14px}
+
+/* explain box */
+.explain-box{background:rgba(91,156,246,.06);border:1px solid rgba(91,156,246,.2);border-radius:var(--r2);padding:12px;margin-bottom:12px}
+.explain-box h4{font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--blue);margin-bottom:8px}
+.explain-section{margin-bottom:8px;font-size:.8rem;line-height:1.7}
+.explain-section b{color:var(--text);font-weight:700}
+.explain-section i{color:var(--gold2);font-style:italic}
+.explain-text b{color:var(--text);font-weight:700}
+.explain-text i{color:var(--gold2);font-style:italic}
+.explain-text{font-size:.8rem;line-height:1.7;color:var(--t2)}
+.explain-section:last-child{margin-bottom:0}
+.explain-label{font-weight:700;color:var(--blue);margin-right:4px}
+.warn-label{font-weight:700;color:var(--orange);margin-right:4px}
+.confuse-label{font-weight:700;color:var(--red);margin-right:4px}
+.explain-text{color:var(--t2)}
+
+/* answer points */
+.ans-h{font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--t3);margin-bottom:8px}
+.pt{display:flex;gap:8px;font-size:.8rem;line-height:1.55;color:var(--text);margin-bottom:7px}
+.pt::before{content:'▸';color:var(--gold);flex-shrink:0;margin-top:2px}
+.bi-actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.bi-btn{padding:8px 16px;border-radius:var(--r3);font-family:'Manrope',sans-serif;font-weight:700;font-size:.75rem;cursor:pointer;transition:all .18s;border:1px solid;min-height:36px}
+.bi-btn-k{border-color:var(--green);background:var(--greenA);color:var(--green)}
+.bi-btn-k:active{background:var(--green);color:#090d18}
+.bi-btn-uk{border-color:var(--red);background:var(--redA);color:var(--red)}
+.bi-btn-uk:active{background:var(--red);color:#fff}
+
+/* ─── FLASHCARDS ─── */
+.fc-scene{perspective:1400px;margin-bottom:16px;touch-action:pan-y}
+.fc-wrap{position:relative;width:100%;padding-bottom:62%;min-height:220px}
+.fc-inner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .42s cubic-bezier(.4,0,.2,1);cursor:pointer}
+.fc-inner.flip{transform:rotateY(180deg)}
+.fc-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--s1);border:1px solid var(--b1);border-radius:var(--r);padding:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+.fc-face.back{transform:rotateY(180deg);background:var(--s2);text-align:left;justify-content:flex-start;overflow-y:auto}
+.fc-tag{font-family:'JetBrains Mono',monospace;font-size:.58rem;font-weight:600;padding:3px 8px;border-radius:8px;background:var(--blueA);color:var(--blue);margin-bottom:12px;flex-shrink:0}
+.fc-q{font-size:clamp(.9rem,3.5vw,1.1rem);font-weight:700;color:var(--gold);line-height:1.4;margin-bottom:8px}
+.fc-alias{font-size:.68rem;color:var(--t2);margin-top:4px}
+.fc-hint{color:var(--t3);font-size:.7rem;margin-top:12px}
+.swipe-hint{display:flex;gap:16px;justify-content:center;font-size:.68rem;color:var(--t3);margin-bottom:12px}
+.sh-item{display:flex;align-items:center;gap:4px}
+.fc-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.fnb{padding:10px 0;border-radius:var(--r2);border:1px solid var(--b1);background:var(--s1);color:var(--text);font-family:'Manrope',sans-serif;font-size:.8rem;font-weight:600;cursor:pointer;transition:all .18s;flex:1;text-align:center;min-height:44px}
+.fnb:active{background:var(--s2);border-color:var(--gold)}
+.ctr{font-family:'JetBrains Mono',monospace;font-size:.75rem;color:var(--t2);text-align:center;padding:0 8px;white-space:nowrap}
+.known-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.kbtn{padding:12px;border-radius:var(--r2);border:none;font-family:'Manrope',sans-serif;font-weight:700;font-size:.82rem;cursor:pointer;transition:all .18s;min-height:48px}
+.kbtn:active{transform:scale(.96)}
+.kbtn-y{background:var(--greenA);color:var(--green);border:1px solid rgba(34,211,160,.3)}
+.kbtn-y:active{background:var(--green);color:#090d18}
+.kbtn-n{background:var(--redA);color:var(--red);border:1px solid rgba(248,113,113,.25)}
+.kbtn-n:active{background:var(--red);color:#fff}
+
+/* ─── QUIZ ─── */
+.qprog{display:flex;gap:3px;flex-wrap:wrap;margin-bottom:14px}
+.qd{width:8px;height:8px;border-radius:50%;background:var(--b1);transition:background .25s}
+.qd.ok{background:var(--green)}.qd.err{background:var(--red)}.qd.cur{background:var(--gold)}
+.qcard{background:var(--s1);border:1px solid var(--b1);border-radius:var(--r);padding:20px 16px}
+.qlbl{font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--t3);margin-bottom:6px}
+.qttl{font-size:.92rem;font-weight:700;color:var(--gold);margin-bottom:16px;line-height:1.45}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{padding:14px 14px;border-radius:var(--r2);border:1px solid var(--b1);background:var(--s2);color:var(--text);font-size:.82rem;line-height:1.5;cursor:pointer;transition:all .18s;text-align:left;font-family:'Manrope',sans-serif;font-weight:500;min-height:48px;-webkit-user-select:none;user-select:none}
+.opt:active:not(:disabled){background:var(--s3)}
+.opt.ok{border-color:var(--green)!important;background:var(--greenA)!important;color:var(--green);font-weight:700}
+.opt.bad{border-color:var(--red)!important;background:var(--redA)!important;color:var(--red)}
+.opt.show{border-color:var(--green)!important;background:rgba(34,211,160,.05)!important}
+.opt:disabled{cursor:default}
+.qfb{margin-top:12px;padding:12px;border-radius:var(--r2);font-size:.8rem;line-height:1.6;display:none}
+.qfb.show{display:block}
+.qfb.ok{background:var(--greenA);border:1px solid rgba(34,211,160,.2);color:var(--green)}
+.qfb.bad{background:var(--redA);border:1px solid rgba(248,113,113,.15);color:var(--text)}
+
+/* mistake explanation in quiz */
+.qfb-explain{margin-top:8px;padding:10px;border-radius:var(--r3);background:rgba(167,139,250,.08);border:1px solid rgba(167,139,250,.2);font-size:.75rem;color:var(--t2);line-height:1.55}
+.qfb-explain strong{color:var(--purple)}
+.qnext{margin-top:12px;width:100%;padding:13px;border-radius:var(--r2);border:none;background:var(--gold);color:#090d18;font-family:'Manrope',sans-serif;font-weight:700;font-size:.88rem;cursor:pointer;min-height:48px;display:none}
+.qnext.show{display:block}
+.qnext:active{background:var(--gold2);transform:scale(.98)}
+
+/* ─── MATCH ─── */
+.mt-info{font-size:.75rem;color:var(--t2);font-family:'JetBrains Mono',monospace;margin-bottom:10px;text-align:center}
+.mt-grid{display:flex;flex-direction:column;gap:6px}
+.mt-pair{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.mcell{padding:12px 10px;border-radius:var(--r2);border:1px solid var(--b1);background:var(--s2);color:var(--text);font-size:.72rem;line-height:1.4;cursor:pointer;transition:all .18s;min-height:56px;display:flex;align-items:center;-webkit-user-select:none;user-select:none}
+.mcell:active:not(.matched):not(.selected){background:var(--s3)}
+.mcell.q-cell{font-weight:700;font-size:.7rem}
+.mcell.selected{border-color:var(--gold);background:var(--goldA);color:var(--gold)}
+.mcell.matched{border-color:var(--green);background:var(--greenA);color:var(--green);cursor:default}
+.mcell.wrong{border-color:var(--red);background:var(--redA);color:var(--red)}
+
+/* ─── TYPING ─── */
+.tpcard{background:var(--s1);border:1px solid var(--b1);border-radius:var(--r);padding:20px 16px}
+.tp-q{font-size:.9rem;font-weight:700;color:var(--gold);margin-bottom:16px;line-height:1.4}
+.tp-text{font-size:.85rem;line-height:2.4;color:var(--text)}
+.blank-inp{display:inline-block;padding:2px 6px;border:none;border-bottom:2px solid var(--gold);background:transparent;color:var(--gold);font-family:'JetBrains Mono',monospace;font-size:.8rem;outline:none;vertical-align:middle;max-width:140px;min-width:60px;transition:border-color .18s;-webkit-appearance:none;border-radius:0}
+.blank-inp:focus{border-bottom-color:var(--blue)}
+.blank-inp.correct{border-bottom-color:var(--green);color:var(--green)}
+.blank-inp.wrong{border-bottom-color:var(--red);color:var(--red)}
+.blank-inp.revealed{border-bottom-color:var(--t3);color:var(--t2)}
+.tp-actions{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.tbtn{padding:11px 18px;border-radius:var(--r2);font-family:'Manrope',sans-serif;font-weight:700;font-size:.8rem;cursor:pointer;transition:all .18s;min-height:44px;flex:1}
+.tbtn:active{transform:scale(.97)}
+.tbtn-c{border:none;background:var(--gold);color:#090d18}
+.tbtn-r{border:1px solid var(--b1);background:transparent;color:var(--t2)}
+.tbtn-n{border:none;background:var(--blue);color:#fff;display:none}
+
+/* ─── BOSS ─── */
+.boss-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:6px;margin-bottom:16px}
+.bcell{background:var(--s2);border:1px solid var(--b1);border-radius:var(--r2);padding:8px 6px;text-align:center;transition:all .2s;cursor:pointer}
+.bcell:active{transform:scale(.95)}
+.bcell.alive{border-color:rgba(248,113,113,.4);background:rgba(248,113,113,.05)}
+.bcell.hurt{border-color:rgba(251,146,60,.4);background:rgba(251,146,60,.05)}
+.bcell.dead{border-color:var(--b1);opacity:.3;filter:grayscale(1);pointer-events:none}
+.bcell.cur{border-color:var(--gold);background:var(--goldA);box-shadow:0 0 0 2px rgba(240,180,41,.2)}
+.bcell-name{font-size:.58rem;color:var(--t2);line-height:1.3;margin-bottom:5px;max-height:30px;overflow:hidden}
+.bcell-hp{font-size:.85rem}
+.boss-arena{background:var(--s1);border:1px solid var(--b1);border-radius:var(--r);padding:18px 16px}
+.boss-name-lbl{font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--red);margin-bottom:4px;font-family:'JetBrains Mono',monospace}
+.boss-hp-disp{font-size:1.3rem;margin-bottom:14px}
+
+/* ─── SURVIVAL ─── */
+.sv-hud{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.sv-lives{font-size:1.3rem;letter-spacing:2px}
+.sv-streak{font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--t2)}
+.sv-streak b{color:var(--orange)}
+.sv-bar{flex:1;height:4px;background:var(--b1);border-radius:2px;overflow:hidden}
+.sv-fill{height:100%;background:linear-gradient(90deg,var(--orange),var(--gold));border-radius:2px;transition:width .4s}
+
+/* ─── SPRINT ─── */
+.sp-timer{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.tc{position:relative;width:50px;height:50px;flex-shrink:0}
+.tc svg{transform:rotate(-90deg)}
+.t-ring{stroke:var(--b1);fill:none;stroke-width:3}
+.t-prog{fill:none;stroke-width:3;stroke-linecap:round;transition:stroke-dashoffset .9s linear}
+.tnum{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:.78rem;font-weight:600;color:var(--gold)}
+.sp-info{font-size:.75rem;color:var(--t2);line-height:1.5}
+.spcard{background:var(--s1);border:1px solid var(--b1);border-radius:var(--r);padding:18px 16px}
+.sp-q{font-size:.9rem;font-weight:700;color:var(--gold);margin-bottom:10px;line-height:1.4;min-height:72px}
+.sp-ans{background:var(--s2);border-radius:var(--r2);padding:12px;font-size:.78rem;line-height:1.7;color:var(--t2);display:none;margin-bottom:12px}
+.sp-ans.show{display:block}
+.sp-ans .pt{font-size:.78rem}
+.sp-reveal{width:100%;padding:13px;border-radius:var(--r2);border:1px solid var(--gold);background:transparent;color:var(--gold);font-family:'Manrope',sans-serif;font-weight:700;font-size:.88rem;cursor:pointer;min-height:48px}
+.sp-reveal:active{background:var(--goldA)}
+.sp-known{display:none;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+
+/* ─── RESULTS ─── */
+.res-card{background:var(--s1);border:1px solid var(--b1);border-radius:var(--r);padding:32px 20px;text-align:center}
+.res-score{font-family:'Unbounded',sans-serif;font-size:3rem;font-weight:900;color:var(--gold);margin-bottom:6px}
+.res-lbl{color:var(--t2);font-size:.9rem;margin-bottom:24px;line-height:1.5}
+.rbd{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:24px}
+.rbi{background:var(--s2);border-radius:var(--r2);padding:12px 8px}
+.rbi .n{font-size:1.3rem;font-weight:700;font-family:'Unbounded',sans-serif}
+.rbi .l{font-size:.6rem;color:var(--t2);margin-top:3px;text-transform:uppercase;letter-spacing:.04em}
+.n.g{color:var(--green)}.n.r{color:var(--red)}.n.b{color:var(--blue)}
+.btn-p{width:100%;padding:14px;border-radius:var(--r2);border:none;background:var(--gold);color:#090d18;font-family:'Manrope',sans-serif;font-weight:800;font-size:.95rem;cursor:pointer;margin-bottom:10px;min-height:52px}
+.btn-p:active{background:var(--gold2);transform:scale(.98)}
+.btn-s{width:100%;padding:13px;border-radius:var(--r2);border:1px solid var(--b1);background:transparent;color:var(--t2);font-family:'Manrope',sans-serif;font-size:.88rem;cursor:pointer;min-height:48px}
+
+/* ─── MODES GRID ─── */
+.modes-list{display:flex;flex-direction:column;gap:8px}
+.mrow{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mc2{background:var(--s1);border:1px solid var(--b1);border-radius:var(--r);padding:14px 12px;cursor:pointer;transition:all .18s;-webkit-user-select:none;user-select:none}
+.mc2:active{transform:scale(.96);background:var(--s2)}
+.mc2 .mi{font-size:1.4rem;margin-bottom:7px}
+.mc2 .mt{font-weight:700;font-size:.82rem;margin-bottom:3px}
+.mc2 .md{font-size:.68rem;color:var(--t2);line-height:1.4}
+
+/* ─── ACH POPUP ─── */
+.ach{position:fixed;bottom:calc(var(--nav-h) + var(--safe-b) + 12px);left:14px;right:14px;background:var(--s2);border:1px solid var(--gold);border-radius:var(--r);padding:14px 16px;z-index:400;transform:translateY(140%);transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
+.ach.show{transform:translateY(0)}
+.ach-t{font-size:.6rem;text-transform:uppercase;letter-spacing:.07em;color:var(--gold);font-weight:700;margin-bottom:3px}
+.ach-n{font-weight:700;font-size:.9rem;margin-bottom:2px}
+.ach-d{font-size:.73rem;color:var(--t2)}
+
+/* ─── XP FLASH ─── */
+@keyframes floatUp{0%{opacity:1;transform:translateY(0) scale(1)}80%{opacity:.8}100%{opacity:0;transform:translateY(-60px) scale(1.2)}}
+.xpf{position:fixed;font-family:'Unbounded',sans-serif;font-weight:900;font-size:1rem;color:var(--gold);z-index:900;pointer-events:none;opacity:0}
+.xpf.pop{animation:floatUp .85s ease both}
+
+/* ─── EMPTY ─── */
+.empty{text-align:center;color:var(--t3);padding:48px 16px;font-size:.88rem}
+
+/* ─── UTILS ─── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.anim{animation:fadeUp .3s ease both}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.shake{animation:shake .3s ease}
+@keyframes pop{0%{transform:scale(1)}50%{transform:scale(1.08)}100%{transform:scale(1)}}
+.pop-anim{animation:pop .25s ease}
+.progress-line{position:fixed;top:calc(var(--hdr-h) + var(--safe-t));left:0;right:0;height:2px;background:transparent;z-index:299}
+.progress-fill{height:100%;background:var(--gold);transition:width .5s}
+</style>
+</head>
+<body>
+
+<div id="hdr">
+  <div class="logo">ЕГЭ·23</div>
+  <div class="xp-wrap">
+    <div class="xp-meta">
+      <span id="lvlTxt">Ур. 1</span>
+      <span id="xpTxt">0 XP</span>
+    </div>
+    <div class="xp-bar"><div class="xp-fill" id="xpFill"></div></div>
+  </div>
+  <div class="hdr-right">
+    <div class="hstat">🔥<span class="v" id="hStreak">0</span></div>
+    <div class="hstat">⭐<span class="v" id="hKnown">0</span></div>
+  </div>
+</div>
+
+<div class="progress-line"><div class="progress-fill" id="topFill"></div></div>
+
+<div id="app">
+
+<!-- ═══ DASHBOARD ═══ -->
+<div id="sc-home" class="screen active">
+  <div class="dash-hero anim">
+    <div class="dash-title">Конституция РФ</div>
+    <div class="dash-sub">46 характеристик · Задание 23 ЕГЭ</div>
+  </div>
+  <div class="sg anim" id="dashSG"></div>
+  <div class="mg anim">
+    <div class="mc" onclick="initFC()"><div class="mi">🃏</div><div class="mt">Карточки</div><div class="md">Листай, переворачивай, запоминай</div><div class="mb mb-g">СТАРТ</div></div>
+    <div class="mc" onclick="initQuiz()"><div class="mi">🎯</div><div class="mt">Тест</div><div class="md">4 варианта, умные ловушки</div><div class="mb mb-b">ТЕСТ</div></div>
+    <div class="mc" onclick="initBoss()"><div class="mi">💀</div><div class="mt">Боссы</div><div class="md">Победи каждую тему 3 раза</div><div class="mb mb-r">СЛОЖНО</div></div>
+    <div class="mc" onclick="initSurvival()"><div class="mi">❤️</div><div class="mt">Выживание</div><div class="md">3 жизни на всё. Не сдохни</div><div class="mb mb-r">АДРЕН</div></div>
+    <div class="mc" onclick="initMatch()"><div class="mi">🔗</div><div class="mt">Матч</div><div class="md">Соедини вопрос с ответом</div><div class="mb mb-p">НОВОЕ</div></div>
+    <div class="mc" onclick="initType()"><div class="mi">⌨️</div><div class="mt">Печатай</div><div class="md">Вводи пропущенные слова</div><div class="mb mb-gr">МОЩНО</div></div>
+    <div class="mc" onclick="initSprint()"><div class="mi">⚡</div><div class="mt">Спринт</div><div class="md">30 секунд на вспоминание</div><div class="mb mb-g">СКОР</div></div>
+    <div class="mc" onclick="goto('browse')"><div class="mi">📚</div><div class="mt">Список</div><div class="md">Все характеристики с объяснением</div><div class="mb mb-b">СПРА</div></div>
+  </div>
+</div>
+
+<!-- ═══ BROWSE ═══ -->
+<div id="sc-browse" class="screen">
+  <div class="sh">
+    <button class="bk" onclick="goto('home')">←</button>
+    <div class="st">📚 Все характеристики</div>
+    <div class="ss" id="bSub"></div>
+  </div>
+  <div class="fr" id="bFr"></div>
+  <div class="search-wrap"><span class="sic">🔍</span><input class="sinp" id="srch" placeholder="Поиск…" oninput="renderBrowse()"></div>
+  <div id="bList"></div>
+</div>
+
+<!-- ═══ FLASHCARDS ═══ -->
+<div id="sc-fc" class="screen">
+  <div class="sh">
+    <button class="bk" onclick="goto('home')">←</button>
+    <div class="st">🃏 Карточки</div>
+    <div class="ss" id="fcSub"></div>
+  </div>
+  <div class="fr" id="fcFr"></div>
+  <div class="swipe-hint"><span class="sh-item">← Не знаю</span><span class="sh-item">Знаю →</span></div>
+  <div class="fc-scene" id="fcScene">
+    <div class="fc-wrap"><div class="fc-inner" id="fcInner">
+      <div class="fc-face front" id="fcFront">
+        <div class="fc-tag" id="fcTag"></div>
+        <div class="fc-q" id="fcQ"></div>
+        <div class="fc-alias" id="fcAlias"></div>
+        <div class="fc-hint">👆 Нажми, чтобы увидеть ответ</div>
+      </div>
+      <div class="fc-face back" id="fcBack">
+        <div class="fc-tag" id="fcTagB"></div>
+        <div class="ans-h">Ответ</div>
+        <div id="fcAns"></div>
+      </div>
+    </div></div>
+  </div>
+  <div class="fc-nav">
+    <button class="fnb" onclick="fcStep(-1)">← Назад</button>
+    <span class="ctr" id="fcCtr"></span>
+    <button class="fnb" onclick="fcStep(1)">Вперёд →</button>
+  </div>
+  <div class="known-row">
+    <button class="kbtn kbtn-n" onclick="fcMark(false)">❌ Не знаю</button>
+    <button class="kbtn kbtn-y" onclick="fcMark(true)">✅ Знаю! +10 XP</button>
+  </div>
+</div>
+
+<!-- ═══ QUIZ ═══ -->
+<div id="sc-quiz" class="screen">
+  <div class="sh">
+    <button class="bk" onclick="goto('home')">←</button>
+    <div class="st">🎯 Тест</div>
+    <div class="ss" id="qSub"></div>
+  </div>
+  <div class="qprog" id="qProg"></div>
+  <div class="qcard">
+    <div class="qlbl">Какой пункт соответствует этой характеристике?</div>
+    <div class="qttl" id="qTtl"></div>
+    <div class="opts" id="qOpts"></div>
+    <div class="qfb" id="qFb"></div>
+    <button class="qnext" id="qNext" onclick="nextQ()">Следующий →</button>
+  </div>
+</div>
+
+<!-- ═══ MATCH ═══ -->
+<div id="sc-match" class="screen">
+  <div class="sh">
+    <button class="bk" onclick="goto('home')">←</button>
+    <div class="st">🔗 Матч-игра</div>
+    <div class="ss" id="mtSub"></div>
+  </div>
+  <div class="mt-info" id="mtInfo"></div>
+  <div class="mt-grid" id="mtGrid"></div>
+</div>
+
+<!-- ═══ TYPE ═══ -->
+<div id="sc-type" class="screen">
+  <div class="sh">
+    <button class="bk" onclick="goto('home')">←</button>
+    <div class="st">⌨️ Печатай</div>
+    <div class="ss" id="tpSub"></div>
+  </div>
+  <div class="tpcard">
+    <div class="tp-q" id="tpQ"></div>
+    <div class="tp-text" id="tpText"></div>
+    <div class="tp-actions">
+      <button class="tbtn tbtn-c" onclick="checkType()">Проверить ✓</button>
+      <button class="tbtn tbtn-r" onclick="revealType()">Показать</button>
+      <button class="tbtn tbtn-n" id="tpNxt" onclick="nextType()">Далее →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ BOSS ═══ -->
+<div id="sc-boss" class="screen">
+  <div class="sh">
+    <button class="bk" onclick="goto('home')">←</button>
+    <div class="st">💀 Боссы</div>
+    <div class="ss" id="bsSub"></div>
+  </div>
+  <div class="boss-grid" id="bGrid"></div>
+  <div class="boss-arena" id="bArena">
+    <div class="boss-name-lbl" id="bName"></div>
+    <div class="boss-hp-disp" id="bHP"></div>
+    <div class="qlbl">Выбери правильный ответ:</div>
+    <div class="qttl" id="bQ" style="color:var(--text)"></div>
+    <div class="opts" id="bOpts"></div>
+    <div class="qfb" id="bFb"></div>
+    <button class="qnext" id="bNext" onclick="nextBoss()">Следующий →</button>
+  </div>
+</div>
+
+<!-- ═══ SURVIVAL ═══ -->
+<div id="sc-survival" class="screen">
+  <div class="sh">
+    <button class="bk" onclick="goto('home')">←</button>
+    <div class="st">❤️ Выживание</div>
+    <div class="ss" id="svSub"></div>
+  </div>
+  <div class="sv-hud">
+    <div class="sv-lives" id="svLives"></div>
+    <div class="sv-streak" id="svStrk"></div>
+    <div class="sv-bar"><div class="sv-fill" id="svFill"></div></div>
+  </div>
+  <div class="qcard">
+    <div class="qlbl">Характеристика:</div>
+    <div class="qttl" id="svQ"></div>
+    <div class="opts" id="svOpts"></div>
+    <div class="qfb" id="svFb"></div>
+    <button class="qnext" id="svNext" onclick="nextSV()">Следующий →</button>
+  </div>
+</div>
+
+<!-- ═══ SPRINT ═══ -->
+<div id="sc-sprint" class="screen">
+  <div class="sh">
+    <button class="bk" onclick="goto('home')">←</button>
+    <div class="st">⚡ Спринт</div>
+    <div class="ss" id="spSub"></div>
+  </div>
+  <div class="sp-timer">
+    <div class="tc"><svg width="50" height="50" viewBox="0 0 50 50"><circle class="t-ring" cx="25" cy="25" r="21"/><circle class="t-prog" id="tProg" cx="25" cy="25" r="21" stroke-dasharray="131.9" stroke-dashoffset="0" stroke="var(--gold)"/></svg><div class="tnum" id="tNum">30</div></div>
+    <div class="sp-info" id="spInfo">Вспомни ответ — потом нажми «Показать» и оцени себя</div>
+  </div>
+  <div class="spcard">
+    <div class="sp-q" id="spQ"></div>
+    <div class="sp-ans" id="spAns"></div>
+    <button class="sp-reveal" id="spRevBtn" onclick="spReveal()">👁 Показать ответ</button>
+  </div>
+  <div class="sp-known" id="spKnown">
+    <button class="kbtn kbtn-n" onclick="spMark(false)">❌ Не знал</button>
+    <button class="kbtn kbtn-y" onclick="spMark(true)">✅ Знал! +15 XP</button>
+  </div>
+</div>
+
+<!-- ═══ MODES (extra) ═══ -->
+<div id="sc-modes" class="screen">
+  <div class="sh">
+    <button class="bk" onclick="goto('home')">←</button>
+    <div class="st">Выбери режим</div>
+  </div>
+  <div class="mrow">
+    <div class="mc2" onclick="initMatch()"><div class="mi">🔗</div><div class="mt">Матч</div><div class="md">Соедини вопрос с ответом</div></div>
+    <div class="mc2" onclick="initType()"><div class="mi">⌨️</div><div class="mt">Печатай</div><div class="md">Вводи пропущенные слова</div></div>
+    <div class="mc2" onclick="initBoss()"><div class="mi">💀</div><div class="mt">Боссы</div><div class="md">Победи каждую тему</div></div>
+    <div class="mc2" onclick="initSurvival()"><div class="mi">❤️</div><div class="mt">Выживание</div><div class="md">3 жизни на всё</div></div>
+    <div class="mc2" onclick="initSprint()"><div class="mi">⚡</div><div class="mt">Спринт</div><div class="md">30 секунд на карточку</div></div>
+    <div class="mc2" onclick="initQuiz(true)"><div class="mi">🔥</div><div class="mt">Слабые места</div><div class="md">Только невыученные</div></div>
+  </div>
+</div>
+
+<!-- ═══ RESULTS ═══ -->
+<div id="sc-results" class="screen">
+  <div class="res-card anim">
+    <div class="res-score" id="resScore"></div>
+    <div class="res-lbl" id="resLbl"></div>
+    <div class="rbd" id="resBreak"></div>
+    <button class="btn-p" onclick="restartLast()">🔄 Ещё раз</button>
+    <button class="btn-s" onclick="goto('home')">На главную</button>
+  </div>
+</div>
+
+</div><!-- /app -->
+
+<nav id="bnav">
+  <button class="bnav-item active" onclick="goto('home')" id="bn-home"><div class="bni">🏠</div><div class="bnl">Главная</div></button>
+  <button class="bnav-item" onclick="goto('browse')" id="bn-browse"><div class="bni">📚</div><div class="bnl">Список</div></button>
+  <button class="bnav-item" onclick="initFC()" id="bn-fc"><div class="bni">🃏</div><div class="bnl">Карточки</div></button>
+  <button class="bnav-item" onclick="initQuiz()" id="bn-quiz"><div class="bni">🎯</div><div class="bnl">Тест</div></button>
+  <button class="bnav-item" onclick="goto('modes')" id="bn-modes"><div class="bni">⚡</div><div class="bnl">Режимы</div></button>
+</nav>
+
+<div class="ach" id="ach"><div class="ach-t">🏆 Достижение!</div><div class="ach-n" id="achN"></div><div class="ach-d" id="achD"></div></div>
+<div class="xpf" id="xpf"></div>
+
+<script>
+// ═══════ DATA ═══════
+// confusable: IDs чьи ОТВЕТЫ похожи и часто путаются на ЕГЭ
+// explain: что требуется, типичные ошибки
+const DATA=[
+{id:1,cat:'составные',
+title:'Государство, гарантирующее презумпцию невиновности',
+alias:'государство, где гарантируется презумпция невиновности',
+points:['Каждый обвиняемый в совершении преступления считается невиновным, пока его виновность не будет доказана в предусмотренном федеральным законом порядке и установлена вступившим в законную силу приговором суда'],
+fill:{t:'Каждый ___ в совершении преступления считается ___, пока его ___ не будет доказана в предусмотренном ___ порядке.',b:['обвиняемый','невиновным','виновность','федеральным законом']},
+confusable:[3,6,39],
+explain:{
+  what:'Требуется привести положения Конституции о том, что в РФ действует принцип «невиновен, пока не доказано обратное».',
+  tip:'Этот принцип — часть правового государства, но его спрашивают отдельно. Не путай с «правовым государством» (id 3).',
+  mistake:'Типичная ошибка: писать про «всех равно перед законом» — это правовое государство, а не презумпция невиновности.'
+}},
+{id:2,cat:'составные',
+title:'Государство, в котором создаются условия для реализации хозяйственной инициативы',
+alias:'наличие условий для свободного предпринимательства',
+points:['В Российской Федерации гарантируются единство экономического пространства, свободное перемещение товаров, услуг и финансовых средств, поддержка конкуренции, свобода экономической деятельности','В Российской Федерации признаются и защищаются равным образом частная, государственная, муниципальная и иные формы собственности','Каждый имеет право заниматься предпринимательской и иной не запрещённой законом деятельностью'],
+fill:{t:'В РФ гарантируются единство ___ пространства, свободное перемещение ___, услуг и финансовых средств, поддержка ___, свобода ___ деятельности.',b:['экономического','товаров','конкуренции','экономической']},
+confusable:[10,16,26],
+explain:{
+  what:'Требуется: 3 положения Конституции о том, что государство создаёт условия для предпринимательства и хозяйственной инициативы.',
+  tip:'Ключевые слова ответа: «единство экономического пространства», «свобода экономической деятельности», «право заниматься предпринимательской деятельностью».',
+  mistake:'Путают с «единым рынком» (id 10) — там про структуру рынка, здесь про право человека заниматься бизнесом.'
+}},
+{id:3,cat:'составные',
+title:'Правовое государство',
+alias:'',
+points:['Человек, его права и свободы являются высшей ценностью; признание, соблюдение и защита прав и свобод человека и гражданина — обязанность государства','Все равны перед законом и судом'],
+fill:{t:'Человек, его права и свободы являются ___; признание, ___ и ___ прав и свобод — обязанность ___ государства.',b:['высшей ценностью','соблюдение','защита','государства']},
+confusable:[4,8,12],
+explain:{
+  what:'Требуется: 2–3 положения Конституции, подтверждающих, что РФ — правовое государство.',
+  tip:'Главный маркер правового государства: «человек, его права и свободы — высшая ценность» и «все равны перед законом». Это статьи 2 и 19 Конституции.',
+  mistake:'Часто путают с социальным государством (id 8). Правовое — про равенство перед законом, социальное — про поддержку слабых слоёв.'
+}},
+{id:4,cat:'составные',
+title:'Приоритет прав и свобод человека',
+alias:'',
+points:['Человек, его права и свободы являются высшей ценностью'],
+fill:{t:'Человек, его права и свободы являются ___.',b:['высшей ценностью']},
+confusable:[3,18,31],
+explain:{
+  what:'Требуется: положение Конституции о том, что права человека — приоритет государства.',
+  tip:'Короткий, но точный ответ: «Человек, его права и свободы являются высшей ценностью» — ст. 2 Конституции. Можно добавить: защита прав — обязанность государства.',
+  mistake:'Не путай с «правовым государством» — там нужно ещё про «равенство перед законом». Здесь достаточно одного тезиса про высшую ценность.'
+}},
+{id:5,cat:'составные',
+title:'Реализация принципа идеологического многообразия в РФ',
+alias:'идеологическое многообразие',
+points:['Никакая идеология не может устанавливаться в качестве государственной или обязательной','В Российской Федерации признаются политическое многообразие, многопартийность','В Российской Федерации общественные объединения равны перед законом'],
+fill:{t:'Никакая ___ не может устанавливаться в качестве государственной или ___.',b:['идеология','обязательной']},
+confusable:[13,36,44],
+explain:{
+  what:'Требуется: 3 положения Конституции о том, что в РФ нет обязательной идеологии и есть многообразие взглядов.',
+  tip:'Три кита: 1) нет обязательной идеологии, 2) политическое многообразие и многопартийность, 3) общественные объединения равны перед законом.',
+  mistake:'Путают со светским государством (id 13) — там про религию, а не про идеологию. И с формированием мировоззрения (id 36).'
+}},
+{id:6,cat:'составные',
+title:'Государство, в котором реализуется принцип разделения властей',
+alias:'разделение властей',
+points:['Государственная власть в Российской Федерации осуществляется на основе разделения на законодательную, исполнительную и судебную; органы законодательной, исполнительной и судебной власти самостоятельны','Государственную власть в Российской Федерации осуществляют Президент РФ, Федеральное Собрание, Правительство РФ, суды РФ'],
+fill:{t:'Государственная власть осуществляется на основе разделения на ___, ___ и ___; органы власти ___.',b:['законодательную','исполнительную','судебную','самостоятельны']},
+confusable:[7,22,12],
+explain:{
+  what:'Требуется: положения Конституции о разделении власти на три ветви и о том, что органы каждой ветви самостоятельны.',
+  tip:'Обязательно назвать все три ветви: законодательную, исполнительную, судебную. И указать, что органы самостоятельны.',
+  mistake:'Путают с «республиканской формой правления» (id 7) — там про выборность, здесь про разделение. Не нужно называть конкретные органы (Думу и т.д.) — это просто пример.'
+}},
+{id:7,cat:'составные',
+title:'Государство с республиканской формой правления',
+alias:'',
+points:['Глава государства — Президент Российской Федерации — избирается сроком на шесть лет гражданами РФ на основе всеобщего равного и прямого избирательного права при тайном голосовании','Государственную власть осуществляют Президент РФ, Федеральное Собрание (Совет Федерации и Государственная Дума), Правительство, суды РФ'],
+fill:{t:'Президент РФ избирается сроком на ___ лет на основе всеобщего ___ и ___ избирательного права при ___ голосовании.',b:['шесть','равного','прямого','тайном']},
+confusable:[6,12,41],
+explain:{
+  what:'Требуется: положения Конституции, подтверждающих что РФ — республика (глава государства избирается, а не наследует власть).',
+  tip:'Ключевое: Президент избирается на 6 лет всеобщим прямым тайным голосованием. Добавь: государственную власть осуществляют выборные органы.',
+  mistake:'Не путай с «разделением властей» (id 6) — там про независимость ветвей, здесь про выборность власти.'
+}},
+{id:8,cat:'составные',
+title:'Социальное государство',
+alias:'государство, политика которого направлена на создание условий для достойной жизни',
+points:['Политика Российской Федерации направлена на создание условий, обеспечивающих достойную жизнь и свободное развитие человека','В Российской Федерации охраняются труд и здоровье людей','Устанавливается гарантированный минимальный размер оплаты труда','Обеспечивается государственная поддержка семьи, материнства, отцовства и детства, инвалидов и пожилых граждан','Устанавливаются государственные пенсии, пособия и иные гарантии социальной защиты'],
+fill:{t:'Политика РФ направлена на создание условий, обеспечивающих ___ жизнь и свободное ___ человека. В РФ охраняются ___ и здоровье людей, устанавливается гарантированный минимальный размер ___.',b:['достойную','развитие','труд','оплаты труда']},
+confusable:[3,29,30],
+explain:{
+  what:'Требуется: 3 положения Конституции о том, что государство социально — поддерживает граждан, охраняет труд, выплачивает пенсии.',
+  tip:'Назови политику (достойная жизнь), охрану труда и здоровья, МРОТ, поддержку семей, пенсии/пособия.',
+  mistake:'Самая частая ошибка на ЕГЭ — путать с правовым государством (id 3). Социальное — про поддержку слабых, правовое — про равенство перед законом.'
+}},
+{id:9,cat:'составные',
+title:'Государственный суверенитет / суверенное государство',
+alias:'',
+points:['Суверенитет Российской Федерации распространяется на всю её территорию','Конституция Российской Федерации и федеральные законы имеют верховенство на всей территории Российской Федерации','Российская Федерация обеспечивает целостность и неприкосновенность своей территории'],
+fill:{t:'Суверенитет РФ распространяется на всю её ___. Конституция и федеральные законы имеют ___ на всей территории. РФ обеспечивает ___ и неприкосновенность территории.',b:['территорию','верховенство','целостность']},
+confusable:[11,22,6],
+explain:{
+  what:'Требуется: 3 положения о суверенитете — распространение власти на территорию, верховенство Конституции, целостность территории.',
+  tip:'Три элемента суверенитета: 1) власть на всей территории, 2) верховенство Конституции, 3) целостность территории.',
+  mistake:'Путают с федерализмом (id 11) — там про устройство из субъектов. Суверенитет — про неделимость и верховенство власти.'
+}},
+{id:10,cat:'составные',
+title:'Установление правовых основ единого рынка',
+alias:'правовые основы единого рынка',
+points:['В Российской Федерации гарантируются единство экономического пространства, свободное перемещение товаров, услуг и финансовых средств, поддержка конкуренции, свобода экономической деятельности','В Российской Федерации признаются и защищаются равным образом частная, государственная, муниципальная и иные формы собственности'],
+fill:{t:'В РФ гарантируются единство ___ пространства, свободное перемещение товаров, ___ и финансовых средств, поддержка ___, свобода ___ деятельности.',b:['экономического','услуг','конкуренции','экономической']},
+confusable:[2,16,14],
+explain:{
+  what:'Требуется: положения о структуре единого внутреннего рынка РФ — пространство, перемещение товаров, конкуренция.',
+  tip:'Ключевая фраза: «единство экономического пространства» — без неё не засчитают.',
+  mistake:'Путают с id 2 (хозяйственная инициатива) — там про право человека заниматься бизнесом, здесь про структуру рынка.'
+}},
+{id:11,cat:'составные',
+title:'Федеративное государство / федерализм',
+alias:'',
+points:['Российская Федерация состоит из республик, краёв, областей, городов федерального значения, автономной области, автономных округов — равноправных субъектов РФ','Республика имеет свою конституцию и законодательство. Край, область, город федерального значения имеет свой устав и законодательство','Федеративное устройство основано на государственной целостности, единстве системы государственной власти, разграничении предметов ведения, равноправии и самоопределении народов','Все субъекты РФ во взаимоотношениях с федеральными органами между собой равноправны'],
+fill:{t:'РФ состоит из республик, краёв, областей, городов федерального значения, ___ области, ___ округов — равноправных ___.',b:['автономной','автономных','субъектов РФ']},
+confusable:[9,43,6],
+explain:{
+  what:'Требуется: 3 положения Конституции о федеративном устройстве — перечень субъектов, их законодательство, равноправие.',
+  tip:'Четыре кита: 1) перечень субъектов, 2) у каждого свой устав/конституция, 3) разграничение ведения, 4) все субъекты равноправны.',
+  mistake:'Путают с суверенитетом (id 9). Федерализм — про устройство из субъектов, суверенитет — про верховенство власти.'
+}},
+{id:12,cat:'составные',
+title:'Демократическое государство',
+alias:'',
+points:['Носителем суверенитета и единственным источником власти в Российской Федерации является её многонациональный народ','Народ осуществляет свою власть непосредственно, а также через органы государственной власти и органы местного самоуправления','Высшим непосредственным выражением власти народа являются референдум и свободные выборы','В Российской Федерации признаются политическое многообразие, многопартийность'],
+fill:{t:'Носителем суверенитета и единственным ___ власти в РФ является её ___ народ. Высшим непосредственным выражением власти народа являются ___ и свободные ___.',b:['источником','многонациональный','референдум','выборы']},
+confusable:[7,5,42],
+explain:{
+  what:'Требуется: 3 положения о демократии — народ как источник власти, выборы и референдум, многопартийность.',
+  tip:'Главная фраза: «единственный источник власти — многонациональный народ». Добавь: референдум и выборы — высшее выражение власти.',
+  mistake:'Путают с республиканской формой (id 7) — там про выборность Президента. Демократия — про источник власти (народ), а не про конкретный механизм.'
+}},
+{id:13,cat:'составные',
+title:'Светское государство',
+alias:'',
+points:['Никакая религия не может устанавливаться в качестве государственной или обязательной','Религиозные объединения отделены от государства и равны перед законом','Каждому гарантируется свобода совести, свобода вероисповедания, включая право исповедовать любую религию или не исповедовать никакой'],
+fill:{t:'Никакая ___ не может устанавливаться в качестве государственной или ___. Религиозные объединения ___ от государства.',b:['религия','обязательной','отделены']},
+confusable:[5,36,44],
+explain:{
+  what:'Требуется: 3 положения о том, что религия отделена от государства.',
+  tip:'Три тезиса: 1) нет государственной религии, 2) объединения отделены от государства, 3) свобода совести и вероисповедания.',
+  mistake:'Путают с идеологическим многообразием (id 5) — там про идеологию и политику, здесь только про религию.'
+}},
+{id:14,cat:'составные',
+title:'Государство с многообразием форм собственности',
+alias:'',
+points:['В Российской Федерации признаются и защищаются равным образом частная, государственная, муниципальная и иные формы собственности'],
+fill:{t:'В РФ признаются и защищаются равным образом ___, ___, ___ и иные формы собственности.',b:['частная','государственная','муниципальная']},
+confusable:[15,10,27],
+explain:{
+  what:'Требуется: 1 положение Конституции о том, что все формы собственности защищены одинаково.',
+  tip:'Перечисли все четыре: частная, государственная, муниципальная и «иные». Все «равным образом» — это ключевое слово.',
+  mistake:'Не путай с собственностью на землю (id 15) — там отдельный тезис только про землю.'
+}},
+{id:15,cat:'составные',
+title:'Государство с многообразием форм собственности на землю',
+alias:'',
+points:['Земля и другие природные ресурсы могут находиться в частной, государственной, муниципальной и иных формах собственности'],
+fill:{t:'Земля и другие ___ ресурсы могут находиться в частной, ___, муниципальной и иных формах собственности.',b:['природные','государственной']},
+confusable:[14,27,10],
+explain:{
+  what:'Требуется: положение о том, что земля и природные ресурсы могут быть в любой форме собственности.',
+  tip:'Ключевое слово: «могут находиться» — это не обязательное условие, а допустимое.',
+  mistake:'Путают с id 14 (многообразие форм собственности вообще). Здесь специально про землю и природные ресурсы.'
+}},
+{id:16,cat:'составные',
+title:'Государство, в котором созданы условия для свободной экономической деятельности',
+alias:'',
+points:['В РФ гарантируются единство экономического пространства, поддержка конкуренции, свобода экономической деятельности','В РФ признаются и защищаются равным образом частная, государственная, муниципальная и иные формы собственности','Каждый вправе иметь имущество в собственности, владеть, пользоваться и распоряжаться им','Каждый имеет право на свободное использование своих способностей и имущества для предпринимательской деятельности','Каждый имеет право свободно распоряжаться своими способностями к труду, выбирать род деятельности и профессию'],
+fill:{t:'Каждый имеет право на ___ использование своих способностей и имущества для предпринимательской и иной не ___ законом экономической деятельности.',b:['свободное','запрещённой']},
+confusable:[2,10,26],
+explain:{
+  what:'Требуется: 3–5 положений Конституции об условиях для экономической деятельности.',
+  tip:'Здесь нужны и системные условия (единый рынок, конкуренция) и права человека (право на имущество, предпринимательство, выбор профессии).',
+  mistake:'Самый объёмный ответ — включи оба уровня: условия рынка И права человека. Только одного уровня мало.'
+}},
+{id:17,cat:'составные',
+title:'Государство с наличием местного самоуправления',
+alias:'наличие местного самоуправления',
+points:['В Российской Федерации признается и гарантируется местное самоуправление'],
+fill:{t:'В Российской Федерации признается и ___ местное ___.',b:['гарантируется','самоуправление']},
+confusable:[43,11,41],
+explain:{
+  what:'Требуется: 1 положение — «в РФ признается и гарантируется местное самоуправление». Если просят подробнее — см. id 43.',
+  tip:'Если вопрос просит только 1 тезис — достаточно этой одной фразы из ст. 12 Конституции.',
+  mistake:'Путают с расширенной версией (id 43) — там про референдум МСУ и муниципальные образования. Здесь может хватить одного пункта.'
+}},
+{id:18,cat:'составные',
+title:'Государство, которое гарантирует равенство прав и свобод человека и гражданина',
+alias:'',
+points:['Запрещаются любые формы ограничения прав граждан по признакам социальной, расовой, национальной, языковой или религиозной принадлежности','Мужчина и женщина имеют равные права и свободы и равные возможности для их реализации'],
+fill:{t:'Запрещаются любые формы ограничения прав граждан по признакам ___, расовой, ___, языковой или ___ принадлежности.',b:['социальной','национальной','религиозной']},
+confusable:[3,4,35],
+explain:{
+  what:'Требуется: положения о равенстве прав — запрет дискриминации и равенство мужчин и женщин.',
+  tip:'Два тезиса: 1) запрет дискриминации по 5 признакам (социальной, расовой, национальной, языковой, религиозной), 2) равенство мужчины и женщины.',
+  mistake:'Не путай с «правовым государством» (id 3) — там «все равны перед законом», здесь про конкретные признаки дискриминации.'
+}},
+{id:19,cat:'составные',
+title:'Государство, в котором гарантируется свобода мысли и слова',
+alias:'',
+points:['Никто не может быть принужден к выражению своих мнений и убеждений или отказу от них'],
+fill:{t:'Никто не может быть ___ к выражению своих ___ и убеждений или ___ от них.',b:['принужден','мнений','отказу']},
+confusable:[5,36,33],
+explain:{
+  what:'Требуется: 1 положение о свободе мысли — нельзя принудить человека выражать или отказываться от убеждений.',
+  tip:'Короткий ответ — дословная цитата: «Никто не может быть принужден к выражению своих мнений и убеждений или отказу от них».',
+  mistake:'Не путай с идеологическим многообразием (id 5) — там про отсутствие обязательной идеологии. Здесь про личную свободу слова.'
+}},
+{id:20,cat:'составные',
+title:'Государство, в котором охраняется достоинство личности',
+alias:'',
+points:['Ничто не может быть основанием для умаления достоинства личности','Никто не должен подвергаться пыткам, насилию, другому жестокому или унижающему человеческое достоинство обращению или наказанию','Никто не может быть без добровольного согласия подвергнут медицинским, научным или иным опытам'],
+fill:{t:'Ничто не может быть основанием для ___ достоинства личности. Никто не должен подвергаться ___, насилию, другому жестокому или ___ обращению.',b:['умаления','пыткам','унижающему человеческое достоинство']},
+confusable:[31,21,4],
+explain:{
+  what:'Требуется: 3 положения об охране достоинства — нельзя умалять, нельзя пытать, нельзя без согласия проводить опыты.',
+  tip:'Ключевое слово: «умаление достоинства» — ничто не может быть основанием. Плюс запрет пыток и принудительных опытов.',
+  mistake:'Не путай с личной безопасностью (id 31) — там про жизнь, свободу и неприкосновенность. Здесь специально про достоинство.'
+}},
+{id:21,cat:'составные',
+title:'Государство, в котором гарантируется неприкосновенность жилища',
+alias:'',
+points:['Никто не вправе проникать в жилище против воли проживающих в нем лиц иначе как в случаях, установленных федеральным законом, или на основании судебного решения'],
+fill:{t:'Никто не вправе ___ в жилище против ___ проживающих в нем лиц иначе как в случаях, установленных ___, или на основании ___ решения.',b:['проникать','воли','федеральным законом','судебного']},
+confusable:[31,32,1],
+explain:{
+  what:'Требуется: положение о том, что нельзя войти в жилище без разрешения.',
+  tip:'Две оговорки: можно войти 1) если это предусмотрено федеральным законом или 2) по решению суда. Оба исключения важны.',
+  mistake:'Не путай с «личным благополучием» (id 32) — там комплекс прав. Здесь строго один тезис — неприкосновенность жилища.'
+}},
+{id:22,cat:'прочие',
+title:'Конституция РФ закрепляет основы организации государственной власти',
+alias:'',
+points:['Государственная власть в РФ осуществляется на основе разделения на законодательную, исполнительную и судебную. Органы власти самостоятельны','Государственную власть осуществляют Президент РФ, Федеральное Собрание (Совет Федерации и Государственная Дума), Правительство РФ, суды','Государственную власть в субъектах РФ осуществляют образуемые ими органы государственной власти'],
+fill:{t:'Государственную власть в РФ осуществляют Президент, ___ (Совет Федерации и Государственная Дума), ___ РФ, суды. Органы ___, ___ и судебной власти самостоятельны.',b:['Федеральное Собрание','Правительство','законодательной','исполнительной']},
+confusable:[6,7,11],
+explain:{
+  what:'Требуется: 3 положения о структуре государственной власти — три ветви, перечень органов федерального уровня, органы субъектов.',
+  tip:'Назови: разделение на три ветви + их самостоятельность; перечень органов (Президент, ФС, Правительство, суды); органы власти субъектов.',
+  mistake:'Путают с «разделением властей» (id 6) — там только про принцип, здесь про конкретные органы и уровни власти.'
+}},
+{id:23,cat:'прочие',
+title:'Конституцию РФ называют социально-ценностной конституцией',
+alias:'',
+points:['В Конституции РФ утверждается ценность прав и свобод человека, гражданского мира и согласия','В Конституции закреплены социальные ценности исторической памяти, патриотизма, детства и семьи','В Конституции закреплена ценность российской культуры, разнообразия культур народов России','В Конституции закреплён социальный характер Российского государства'],
+fill:{t:'В Конституции РФ утверждается ценность ___ и свобод человека, гражданского ___ и согласия. Закреплены ценности ___ памяти, патриотизма, детства и семьи.',b:['прав','мира','исторической']},
+confusable:[8,3,35],
+explain:{
+  what:'Требуется: 3–4 конкретных ценности, закреплённых в Конституции (права человека, мир, историческая память, культура).',
+  tip:'«Социально-ценностная» = в ней закреплены ценности общества, а не только нормы. Назови: права человека, гражданский мир, историческая память, культура, семья.',
+  mistake:'Редкий вопрос — не путай с «социальным государством» (id 8). Здесь про ценности в тексте Конституции, не про соцзащиту.'
+}},
+{id:24,cat:'прочие',
+title:'Дети являются важнейшим приоритетом государственной политики России',
+alias:'',
+points:['В РФ материнство и детство, семья находятся под защитой государства','Российское государство берёт на себя обязанности родителей в отношении детей, оставшихся без попечения','Государство создаёт условия для всестороннего духовного, нравственного, интеллектуального и физического развития детей, воспитанию в них патриотизма','В РФ забота о детях, их воспитание — равное право и обязанность родителей'],
+fill:{t:'В РФ ___ и детство, семья находятся под ___ государства. Государство берёт на себя обязанности родителей в отношении детей, оставшихся без ___.',b:['материнство','защитой','попечения']},
+confusable:[25,8,38],
+explain:{
+  what:'Требуется: 3–4 положения о приоритете детей в государственной политике.',
+  tip:'Четыре аспекта: 1) материнство и детство под защитой, 2) государство — «родитель» для сирот, 3) создание условий для развития детей, 4) воспитание — право и обязанность родителей.',
+  mistake:'Путают с id 25 (семья и забота о близких) — там более широкая тема. Здесь фокус именно на детях как приоритете политики.'
+}},
+{id:25,cat:'прочие',
+title:'Конституция РФ закрепляет условия для удовлетворения потребности человека в семье и заботе о близких',
+alias:'',
+points:['Материнство и детство, семья находятся под защитой государства','Забота о детях, их воспитание — равное право и обязанность родителей','Трудоспособные дети, достигшие 18 лет, должны заботиться о нетрудоспособных родителях'],
+fill:{t:'Материнство и детство, семья находятся под ___ государства. Забота о детях — равное ___ и обязанность родителей. Дети, достигшие ___ лет, должны заботиться о родителях.',b:['защитой','право','18']},
+confusable:[24,46,8],
+explain:{
+  what:'Требуется: 3 положения о семье — защита семьи государством, обязанности родителей, обязанности взрослых детей.',
+  tip:'Три стрелки: государство → семья (защита), родители → дети (воспитание), взрослые дети → нетрудоспособные родители (забота).',
+  mistake:'Не путай с «детьми как приоритетом» (id 24) — там политика государства, здесь про взаимные обязанности в семье.'
+}},
+{id:26,cat:'прочие',
+title:'Конституция РФ закрепляет возможности реализовать потенциал в экономической сфере',
+alias:'быть субъектом экономической деятельности',
+points:['Каждый вправе иметь имущество в собственности, владеть, пользоваться и распоряжаться им','Каждый имеет право на свободное использование своих способностей для предпринимательской деятельности','Каждый имеет право свободно распоряжаться своими способностями к труду, выбирать род деятельности и профессию'],
+fill:{t:'Каждый имеет право на ___ использование своих способностей для предпринимательской деятельности. Каждый имеет право свободно распоряжаться способностями к ___, выбирать ___ деятельности.',b:['свободное','труду','род']},
+confusable:[2,16,27],
+explain:{
+  what:'Требуется: 3 права человека в экономике — право на имущество, предпринимательство, свободный выбор профессии.',
+  tip:'Все три — про человека как субъекта: его имущество, его бизнес, его профессия.',
+  mistake:'Путают с id 2 и id 16 — там про условия государства, здесь про права конкретного человека.'
+}},
+{id:27,cat:'прочие',
+title:'Конституция РФ закрепляет условия для полноценного исполнения роли собственника',
+alias:'удовлетворение потребности во владении имуществом',
+points:['Каждый вправе иметь имущество в собственности, владеть, пользоваться и распоряжаться им','Граждане и их объединения вправе иметь в частной собственности землю','Право частной собственности охраняется законом','Никто не может быть лишён своего имущества иначе как по решению суда'],
+fill:{t:'Право ___ собственности охраняется ___. Никто не может быть лишён своего имущества иначе как по ___ суда. Граждане вправе иметь в частной собственности ___.',b:['частной','законом','решению','землю']},
+confusable:[14,15,26],
+explain:{
+  what:'Требуется: 3–4 положения о правах собственника — иметь, владеть, распоряжаться, защита от изъятия.',
+  tip:'Акцент на четырёх полномочиях собственника: иметь, владеть, пользоваться, распоряжаться. Плюс охрана законом и запрет изъятия без суда.',
+  mistake:'Не путай с формами собственности (id 14) — там про государство, здесь про права конкретного человека-собственника.'
+}},
+{id:28,cat:'прочие',
+title:'Конституция РФ закрепляет условия для полноценного участия человека в трудовой деятельности',
+alias:'исполнение роли работника',
+points:['Каждый имеет право свободно распоряжаться своими способностями к труду, выбирать род деятельности и профессию','Каждый имеет право на вознаграждение за труд без какой бы то ни было дискриминации','Каждый имеет право на труд в условиях, отвечающих требованиям безопасности и гигиены'],
+fill:{t:'Каждый имеет право свободно распоряжаться своими способностями к ___, выбирать ___ деятельности. Каждый имеет право на вознаграждение за труд без ___ дискриминации.',b:['труду','род','какой бы то ни было']},
+confusable:[26,29,8],
+explain:{
+  what:'Требуется: 3 трудовых права — свобода выбора профессии, справедливое вознаграждение, безопасные условия.',
+  tip:'Три права работника: 1) выбор профессии, 2) вознаграждение без дискриминации, 3) безопасные условия труда.',
+  mistake:'Путают с id 26 (роль предпринимателя) и id 29 (поддержка в трудных ситуациях). Здесь только о правах работника в процессе труда.'
+}},
+{id:29,cat:'прочие',
+title:'Конституция РФ определяет условия государственной поддержки граждан в трудных жизненных ситуациях',
+alias:'',
+points:['Каждый имеет право на защиту от безработицы','Каждому гарантируется социальное обеспечение в случае болезни, инвалидности, потери кормильца, для воспитания детей','Каждому гарантируется право на получение квалифицированной юридической помощи, в предусмотренных законом случаях — бесплатно'],
+fill:{t:'Каждый имеет право на защиту от ___. Каждому гарантируется социальное обеспечение в случае ___, инвалидности, потери ___, для воспитания детей.',b:['безработицы','болезни','кормильца']},
+confusable:[8,30,32],
+explain:{
+  what:'Требуется: 3 гарантии поддержки в кризисных ситуациях — безработица, болезнь, юридическая помощь.',
+  tip:'«Трудные ситуации» = безработица, болезнь, инвалидность, потеря кормильца. Плюс бесплатная юридическая помощь.',
+  mistake:'Путают с социальным государством (id 8) — там про политику в целом. Здесь про конкретные ситуации, когда нужна помощь.'
+}},
+{id:30,cat:'прочие',
+title:'Конституция РФ закрепляет возможности обеспечения достойных условий жизни человеку',
+alias:'',
+points:['Каждый имеет право на вознаграждение за труд без какой бы то ни было дискриминации','Каждый имеет право на защиту от безработицы','Каждому гарантируется социальное обеспечение по возрасту, в случае болезни, инвалидности, потери кормильца'],
+fill:{t:'Каждый имеет право на ___ за труд без ___ дискриминации. Каждому гарантируется социальное обеспечение по ___, в случае болезни, инвалидности.',b:['вознаграждение','какой бы то ни было','возрасту']},
+confusable:[8,28,29],
+explain:{
+  what:'Требуется: 3 положения о достойной жизни — честная зарплата, защита от безработицы, социальное обеспечение.',
+  tip:'Сюда входят и трудовые права (зарплата) и социальная защита (пенсии). Это смешанный вопрос.',
+  mistake:'Путают с id 8 (социальное государство) и id 28 (роль работника). Здесь «достойные условия жизни» = комбо из труда и соцзащиты.'
+}},
+{id:31,cat:'прочие',
+title:'Конституция РФ закрепляет условия для удовлетворения потребности человека в личной безопасности',
+alias:'нематериальные блага, права от рождения',
+points:['Достоинство личности охраняется государством; ничто не может быть основанием для его умаления','Каждый имеет право на жизнь','Каждый имеет право на свободу и личную неприкосновенность','Каждый имеет право на неприкосновенность частной жизни, личную и семейную тайну, защиту своей чести и доброго имени'],
+fill:{t:'Достоинство личности ___ государством. Каждый имеет право на ___. Каждый имеет право на ___ и личную ___. Каждый имеет право на неприкосновенность ___ жизни.',b:['охраняется','жизнь','свободу','неприкосновенность','частной']},
+confusable:[20,21,32],
+explain:{
+  what:'Требуется: 3–4 права человека в сфере личной безопасности — жизнь, свобода, неприкосновенность, достоинство.',
+  tip:'Набор из статей 20–24 Конституции: жизнь, свобода, неприкосновенность личная и жилища, частная жизнь, достоинство.',
+  mistake:'Часто путают с id 32 (личное благополучие). Безопасность — про защиту от угроз (жизнь, свобода, неприкосновенность). Благополучие — про комфорт (жилище, труд).'
+}},
+{id:32,cat:'прочие',
+title:'Конституция РФ закрепляет условия для удовлетворения потребности человека в личном благополучии',
+alias:'',
+points:['Каждый имеет право на свободу и личную неприкосновенность','Жилище неприкосновенно; никто не вправе проникать в жилище без законного основания','Каждый имеет право на труд в условиях, отвечающих требованиям безопасности и гигиены, на вознаграждение без дискриминации'],
+fill:{t:'Жилище ___; никто не вправе ___ в жилище против ___ проживающих в нём лиц иначе как в случаях, установленных ___, или на основании судебного ___.',b:['неприкосновенно','проникать','воли','федеральным законом','решения']},
+confusable:[31,21,28],
+explain:{
+  what:'Требуется: 3 права о личном благополучии — свобода, неприкосновенность жилища, безопасные условия труда.',
+  tip:'«Благополучие» = комфорт и защита пространства: дом, тело, труд.',
+  mistake:'Путают с безопасностью (id 31) — там угрозы жизни, здесь комфорт. Граница размытая, ориентируйся на слова задания.'
+}},
+{id:33,cat:'прочие',
+title:'Конституция РФ закрепляет возможность человека реализовать права во всех сферах жизни',
+alias:'для всестороннего развития / свободного развития человека',
+points:['Политическая сфера: граждане РФ имеют право избирать в органы власти, а также участвовать в референдуме','Экономическая сфера: каждый имеет право свободно распоряжаться своими способностями к труду, выбирать род деятельности и профессию','Духовная сфера: гарантируется свобода мысли и слова; свобода совести, вероисповедания; свобода литературного, художественного, научного и технического творчества'],
+fill:{t:'Политическая: граждане РФ имеют право ___ в органы власти и участвовать в ___. Экономическая: каждый вправе выбирать ___ деятельности. Духовная: гарантируется свобода ___ и слова.',b:['избирать','референдуме','род','мысли']},
+confusable:[34,37,26],
+explain:{
+  what:'Требуется: по одному праву из каждой сферы — политической, экономической, духовной.',
+  tip:'Структура ответа: Политическая → выборы/референдум; Экономическая → труд/предпринимательство; Духовная → творчество/образование/совесть.',
+  mistake:'Нельзя взять три права из одной сферы — нужно охватить все три. Эксперты проверяют разнообразие сфер.'
+}},
+{id:34,cat:'прочие',
+title:'Конституция РФ закрепляет условия для удовлетворения разных потребностей человека',
+alias:'(в ответе нужно назвать вид потребности)',
+points:['Биологические: каждый имеет право на охрану здоровья и медицинскую помощь; право на благоприятную окружающую среду','Социальные: каждый имеет право свободно распоряжаться своими способностями к труду, выбирать род деятельности','Духовные: каждому гарантируется свобода мысли и слова; свобода совести и вероисповедания; право на образование'],
+fill:{t:'Биологические: право на охрану ___ и медицинскую помощь. Социальные: право свободно распоряжаться способностями к ___. Духовные: гарантируется свобода ___ и слова.',b:['здоровья','труду','мысли']},
+confusable:[33,37,31],
+explain:{
+  what:'Требуется: по одному праву из каждого вида потребностей — биологических, социальных, духовных. Вид нужно НАЗВАТЬ!',
+  tip:'Обязательно пиши: «Биологические потребности: …», «Социальные потребности: …», «Духовные потребности: …» — без этого не засчитают.',
+  mistake:'Самая частая ошибка — привести три права без указания вида потребности. Без слова «биологические», «социальные», «духовные» ответ не засчитают!'
+}},
+{id:35,cat:'прочие',
+title:'Конституция РФ закрепляет сохранение и развитие культуры народами РФ',
+alias:'РФ как многонациональное государство',
+points:['Культура в РФ является уникальным наследием её многонационального народа. Культура поддерживается и охраняется государством','В РФ каждый имеет право на пользование родным языком, на свободный выбор языка общения, воспитания, обучения и творчества','Государство гарантирует равенство прав и свобод человека независимо от пола, расы, национальности, языка, происхождения'],
+fill:{t:'Культура в РФ является уникальным ___ её многонационального народа. Культура ___ и охраняется государством. Каждый имеет право на пользование ___ языком.',b:['наследием','поддерживается','родным']},
+confusable:[5,13,37],
+explain:{
+  what:'Требуется: 3 положения о культурном многообразии и защите культуры народов России.',
+  tip:'Три аспекта: 1) культура — наследие, охраняется государством, 2) право на родной язык, 3) равенство независимо от национальности.',
+  mistake:'Путают с идеологическим многообразием (id 5) — там про идеологию и партии. Здесь только про культуру и национальности.'
+}},
+{id:36,cat:'прочие',
+title:'Конституция РФ закрепляет условия для свободного формирования мировоззрения человека',
+alias:'',
+points:['Никакая идеология не может устанавливаться в качестве государственной или обязательной','Никто не может быть принуждён к выражению своих мнений и убеждений или отказу от них','Каждому гарантируется свобода совести, свобода вероисповедания, включая право исповедовать любую религию или не исповедовать никакой'],
+fill:{t:'Никакая ___ не может устанавливаться в качестве государственной или ___. Никто не может быть ___ к выражению своих мнений или ___ от них.',b:['идеология','обязательной','принуждён','отказу']},
+confusable:[5,13,19],
+explain:{
+  what:'Требуется: 3 положения о том, что человек свободен в формировании своих убеждений.',
+  tip:'Три источника свободы мировоззрения: 1) нет обязательной идеологии, 2) нельзя принудить к мнениям, 3) свобода совести и веры.',
+  mistake:'Путают с id 5 (идеологическое многообразие) — там про политику, здесь про личное право человека.'
+}},
+{id:37,cat:'прочие',
+title:'Конституция РФ закрепляет условия для духовного развития человека',
+alias:'действовать в соответствии со своими культурными запросами',
+points:['Каждому гарантируется свобода совести, свобода вероисповедания, включая право исповедовать любую религию или не исповедовать никакой','Каждый имеет право на образование','Каждому гарантируется свобода литературного, художественного, научного, технического творчества. Интеллектуальная собственность охраняется законом','Каждому гарантируется свобода мысли и слова','Каждый имеет право на участие в культурной жизни и доступ к культурным ценностям'],
+fill:{t:'Каждый имеет право на ___. Каждому гарантируется свобода ___, художественного, научного, технического творчества. ___ собственность охраняется законом.',b:['образование','литературного','Интеллектуальная']},
+confusable:[36,38,34],
+explain:{
+  what:'Требуется: 3–5 прав в духовной сфере — вера, образование, творчество, культура, мысль.',
+  tip:'Широкий набор: вера и совесть, образование, творчество (все его виды), свобода мысли, участие в культурной жизни.',
+  mistake:'Путают с id 38 (только образование) и id 36 (только мировоззрение). Здесь нужно охватить несколько духовных сфер.'
+}},
+{id:38,cat:'прочие',
+title:'Конституция РФ поддерживает стремление человека к свободному получению образования',
+alias:'',
+points:['Каждый имеет право на образование','Гарантируются общедоступность и бесплатность дошкольного, основного общего и среднего профессионального образования','Каждый вправе на конкурсной основе бесплатно получить высшее образование в государственном или муниципальном образовательном учреждении'],
+fill:{t:'Гарантируются ___ и бесплатность дошкольного, основного общего и ___ профессионального образования. Каждый вправе на ___ основе бесплатно получить ___ образование.',b:['общедоступность','среднего','конкурсной','высшее']},
+confusable:[37,34,26],
+explain:{
+  what:'Требуется: 3 положения об образовании — право на образование, бесплатное общее образование, конкурсное высшее.',
+  tip:'Три уровня: 1) право на образование (общее), 2) дошкольное + общее + среднее профессиональное — бесплатно, 3) высшее — бесплатно но на конкурсной основе.',
+  mistake:'Важно: высшее образование — «на конкурсной основе», это ограничение. Нельзя написать «бесплатно» без «конкурсной основы».'
+}},
+{id:39,cat:'прочие',
+title:'Конституция РФ гарантирует соблюдение прав граждан, нарушивших правовые нормы',
+alias:'права граждан, преступивших закон',
+points:['В РФ никто не может быть повторно осуждён за одно и то же преступление','При осуществлении правосудия не допускается использование доказательств, полученных с нарушением закона','Каждый осуждённый имеет право на пересмотр приговора вышестоящим судом, а также право просить о помиловании или смягчении наказания'],
+fill:{t:'Никто не может быть ___ осуждён за одно и то же преступление. Каждый осуждённый имеет право на ___ приговора вышестоящим судом, а также право просить о ___ или смягчении наказания.',b:['повторно','пересмотр','помиловании']},
+confusable:[1,3,40],
+explain:{
+  what:'Требуется: 3 гарантии прав даже для тех, кто совершил преступление.',
+  tip:'Три принципа: 1) нельзя судить дважды за одно, 2) незаконные доказательства — недопустимы, 3) право на апелляцию и помилование.',
+  mistake:'Нетипичный вопрос — дети часто забывают, что у осуждённых тоже есть права. Не путай с презумпцией невиновности (id 1) — там про до приговора.'
+}},
+{id:40,cat:'прочие',
+title:'Конституция РФ определяет основы гражданства Российской Федерации',
+alias:'',
+points:['Гражданство РФ приобретается и прекращается в соответствии с федеральным законом, является единым и равным независимо от оснований приобретения','Каждый гражданин РФ обладает на её территории всеми правами и свободами и несёт равные обязанности','Гражданин РФ не может быть лишён своего гражданства или права изменить его'],
+fill:{t:'Гражданство РФ является ___ и ___ независимо от оснований приобретения. Гражданин РФ не может быть ___ своего гражданства или права ___ его.',b:['единым','равным','лишён','изменить']},
+confusable:[9,3,45],
+explain:{
+  what:'Требуется: 3 положения о гражданстве — единство, права и обязанности, нельзя лишить.',
+  tip:'Три тезиса: 1) гражданство единое и равное, 2) у каждого гражданина все права и равные обязанности, 3) нельзя лишить гражданства.',
+  mistake:'Не путай с суверенитетом (id 9). Гражданство — про статус человека, суверенитет — про статус государства.'
+}},
+{id:41,cat:'прочие',
+title:'Конституция РФ закрепляет возможности человека принимать участие в управлении государством',
+alias:'',
+points:['Граждане РФ имеют право избирать в органы государственной власти и органы местного самоуправления, а также участвовать в референдуме','Граждане РФ имеют право быть избранными в органы государственной власти и органы местного самоуправления','Граждане РФ имеют равный доступ к государственной службе'],
+fill:{t:'Граждане РФ имеют право ___ в органы государственной власти и органы местного самоуправления, а также участвовать в ___. Граждане имеют равный ___ к государственной службе.',b:['избирать','референдуме','доступ']},
+confusable:[42,12,7],
+explain:{
+  what:'Требуется: 3 права по участию в управлении — активное и пассивное избирательное право, право на госслужбу.',
+  tip:'Три уровня участия: 1) голосовать (активное), 2) баллотироваться (пассивное), 3) служить в органах власти.',
+  mistake:'Не путай с политическими правами вообще (id 42) — там ещё митинги и обращения. Здесь только про управление государством.'
+}},
+{id:42,cat:'прочие',
+title:'Конституция РФ закрепляет возможность реализовать себя в роли гражданина / быть субъектом политики',
+alias:'участвовать в политической жизни',
+points:['Граждане РФ имеют право избирать в органы власти и участвовать в референдуме','Граждане РФ имеют право быть избранными в органы государственной власти','Граждане РФ имеют право собираться мирно без оружия, проводить собрания, митинги, демонстрации, шествия и пикетирование','Граждане РФ имеют право обращаться лично или направлять коллективные обращения в государственные органы'],
+fill:{t:'Граждане РФ имеют право собираться ___ без оружия, проводить ___, митинги и демонстрации, шествия и ___. Граждане вправе ___ в государственные органы.',b:['мирно','собрания','пикетирование','обращаться']},
+confusable:[41,12,5],
+explain:{
+  what:'Требуется: 3–4 политических права гражданина — выборы, митинги, обращения.',
+  tip:'Полный набор политических прав: выборы + референдум, быть избранным, митинги и шествия, обращения в органы.',
+  mistake:'Путают с id 41 (управление государством) — там только про выборы и госслужбу. Здесь шире: ещё митинги и обращения.'
+}},
+{id:43,cat:'прочие',
+title:'В РФ признаётся и гарантируется местное самоуправление (подробно)',
+alias:'',
+points:['Местное самоуправление обеспечивает самостоятельное решение населением вопросов местного значения, владение, пользование и распоряжение муниципальной собственностью','Местное самоуправление осуществляется гражданами путём референдума, выборов, других форм прямого волеизъявления','Местное самоуправление осуществляется в муниципальных образованиях. Структура органов определяется населением самостоятельно'],
+fill:{t:'Местное самоуправление обеспечивает самостоятельное решение населением вопросов ___ значения. Оно осуществляется путём ___, выборов, других форм ___ волеизъявления.',b:['местного','референдума','прямого']},
+confusable:[17,11,41],
+explain:{
+  what:'Требуется: 3 положения о местном самоуправлении — решение местных вопросов, референдум и выборы, муниципальные образования.',
+  tip:'МСУ = власть на местах. Ключевое: самостоятельное решение МЕСТНЫХ вопросов. Не госвласть, а именно местная.',
+  mistake:'Путают с id 17 (краткая версия) и id 41 (права граждан). МСУ — это отдельный институт самоуправления, не часть госвласти.'
+}},
+{id:44,cat:'прочие',
+title:'Конституция РФ закрепляет основы организации жизни гражданского общества',
+alias:'',
+points:['В РФ гарантируются единство экономического пространства, поддержка конкуренции, свобода экономической деятельности','В РФ признаётся идеологическое многообразие; признаются политическое многообразие, многопартийность; общественные объединения равны перед законом','Российская Федерация — светское государство. Никакая религия не может устанавливаться как государственная или обязательная','Религиозные объединения отделены от государства и равны перед законом'],
+fill:{t:'В РФ признаётся ___ многообразие. Признаются ___ многообразие, многопартийность. ___ объединения равны перед законом. РФ — ___ государство.',b:['идеологическое','политическое','Общественные','светское']},
+confusable:[5,13,12],
+explain:{
+  what:'Требуется: 3–4 основы гражданского общества — рынок, многообразие идей, партии, светскость.',
+  tip:'Гражданское общество = сфера вне государства. Признаки: свободный рынок, множество идей и партий, независимые объединения, свобода от религии.',
+  mistake:'Сложный вопрос! Нужно показать разные стороны: экономику, идеологию, политику И религию. Только одной темы мало.'
+}},
+{id:45,cat:'прочие',
+title:'Конституция РФ закрепляет основы взаимоотношений человека (гражданина) и государства',
+alias:'',
+points:['Граждане РФ имеют право избирать в органы власти, участвовать в референдуме, быть избранными','Граждане РФ имеют равный доступ к государственной службе','А также обязанности: защищать Отечество, платить налоги, сохранять природу, заботиться о детях, беречь культурное наследие'],
+fill:{t:'Граждане РФ имеют право ___ и быть избранными в органы власти, участвовать в ___. Граждане имеют равный ___ к государственной службе.',b:['избирать','референдуме','доступ']},
+confusable:[41,42,46],
+explain:{
+  what:'Требуется: показать взаимность — права человека + обязанности человека перед государством.',
+  tip:'Формула: права (избирать, участвовать, госслужба) + обязанности (налоги, армия, природа). Важно показать ОБЕ стороны отношений!',
+  mistake:'Нельзя писать только права или только обязанности — вопрос именно о взаимоотношениях, т.е. о двух сторонах.'
+}},
+{id:46,cat:'прочие',
+title:'Конституция РФ закрепляет меры должного поведения гражданина / обязанности',
+alias:'необходимое и должное поведение человека и гражданина',
+points:['Граждане России обязаны защищать Отечество','Каждый обязан платить законно установленные налоги и сборы','Каждый обязан сохранять природу и окружающую среду','Родители обязаны обеспечивать получение детьми общего образования и заботиться о несовершеннолетних детях','Трудоспособные совершеннолетние дети обязаны заботиться о нетрудоспособных родителях','Каждый обязан заботиться о сохранении исторического и культурного наследия'],
+fill:{t:'Граждане России обязаны ___ Отечество. Каждый обязан платить законно установленные ___ и сборы. Каждый обязан сохранять ___ и окружающую среду.',b:['защищать','налоги','природу']},
+confusable:[45,25,40],
+explain:{
+  what:'Требуется: 3 конституционные обязанности гражданина.',
+  tip:'Список обязанностей: защита Отечества, налоги, охрана природы, образование детей, забота о нетрудоспособных родителях, охрана культурного наследия.',
+  mistake:'Не путай с правами! Это только обязанности. Обязанности можно писать от «гражданин обязан» или «каждый обязан».'
+}},
+];
+
+// ═══ RICH EXPLAIN PATCH ═══
+// Перезаписываем explain для каждой карточки подробными объяснениями
+const EXPLAIN={
+1:{
+  concept:`<b>Презумпция невиновности</b> — это правовой принцип: человека нельзя считать преступником просто потому что его <i>обвинили</i>. Пока суд не вынес приговор, который вступил в силу — человек <b>невиновен</b>. Даже если все вокруг уверены в его вине.<br><br>Аналогия: представь, что тебя обвинили в краже телефона. Ты можешь знать, что виноват, но по закону — пока суд не признал тебя виновным, ты <i>официально</i> невиновный человек. Государство обязано это признавать.`,
+  howto:`Нужен 1 тезис. Дословная цитата из ст. 49 Конституции: <i>«Каждый обвиняемый в совершении преступления считается невиновным, пока его виновность не будет доказана в предусмотренном федеральным законом порядке и установлена вступившим в законную силу приговором суда»</i>. Этого одного пункта достаточно.`,
+  mistake:`Писать «государство защищает права обвиняемых» — это слишком общо. Нужна <b>конкретная цитата про презумпцию</b>. Также не путай: <i>обвиняемый</i> — это тот, кому предъявили обвинение, а не тот, кого задержали.`,
+},
+2:{
+  concept:`Это про то, что в России <b>созданы условия для бизнеса</b>: нет монополии государства на экономику, работают рыночные механизмы, любой человек может открыть дело.<br><br>Аналогия: представь, что в стране только один магазин — государственный. Это не рыночная экономика. В РФ по Конституции — <b>каждый может заниматься бизнесом</b>, товары свободно перемещаются по стране, конкуренция поддерживается. Это и есть условия для хозяйственной инициативы.`,
+  howto:`Нужно 3 тезиса: 1) гарантируется единство экономического пространства и свобода экономической деятельности; 2) признаются все формы собственности (частная, государственная, муниципальная); 3) каждый имеет право заниматься предпринимательской деятельностью.`,
+  mistake:`Путают с «единым рынком» (#10) — там акцент на структуре рынка. Здесь акцент на <b>праве человека</b> заниматься бизнесом. Ещё ошибка — написать про налоги или трудовые права. Это другие темы.`,
+},
+3:{
+  concept:`<b>Правовое государство</b> — это государство, где <b>закон главенствует над всеми</b>, включая само государство. Даже президент, полицейский, чиновник — все обязаны подчиняться закону.<br><br>Аналогия: светофор. Он обязателен для всех — и для пешехода, и для министра в машине. В правовом государстве законы — это такой «светофор» для всех без исключения.<br><br>Второй признак: <b>права человека — высшая ценность</b>. Государство не просто формально признаёт права — оно обязано их соблюдать и защищать.`,
+  howto:`Нужно 2–3 тезиса. Обязательно включить: 1) <i>«Человек, его права и свободы являются высшей ценностью; признание, соблюдение и защита прав — обязанность государства»</i>; 2) <i>«Все равны перед законом и судом»</i>. Можно добавить про независимость судей или верховенство Конституции.`,
+  mistake:`Самая частая ошибка на ЕГЭ — путать с <b>социальным государством</b> (#8). Запомни: <b>правовое</b> = закон + равенство перед ним. <b>Социальное</b> = поддержка слабых слоёв. Это разные вещи! «Охраняются труд и здоровье» — это социальное, а не правовое.`,
+},
+4:{
+  concept:`Это <b>конкретный принцип</b>: права и свободы — не просто слова в документе, а <b>настоящий приоритет</b> для государства. Всё, что делает государство, должно быть направлено на человека.<br><br>Аналогия: если государство — фирма, то человек — её главный клиент. Не наоборот. Государство существует <i>ради людей</i>, а не люди ради государства.`,
+  howto:`Часто достаточно 1–2 тезиса. Ключевая фраза из ст. 2: <i>«Человек, его права и свободы являются высшей ценностью»</i>. Можно добавить: признание и защита прав — обязанность государства.`,
+  mistake:`Не пиши длинные рассуждения — вопрос «прямой». Одна точная цитата лучше трёх своих слов. Не путай с «правовым государством» — там нужно ещё про равенство перед законом.`,
+},
+5:{
+  concept:`<b>Идеологическое многообразие</b> — в России НЕТ официальной, обязательной идеологии. Никто не обязан думать «правильно» по указке государства.<br><br>Аналогия: в СССР была единственная официальная идеология — марксизм-ленинизм. Всё остальное — под запретом. По Конституции РФ такого быть не может. Можно быть либералом, консерватором, националистом, анархистом — государство не имеет права навязывать взгляды.<br><br>Сюда же входит: много партий (многопартийность), все общественные организации равны перед законом.`,
+  howto:`Нужно 3 тезиса: 1) никакая идеология не может быть государственной или обязательной; 2) признаётся политическое многообразие и многопартийность; 3) общественные объединения равны перед законом.`,
+  mistake:`Путают со <b>светским государством</b> (#13). Светское — про религию и церковь. Идеологическое многообразие — про политические взгляды и идеологии. Это разные вещи.`,
+},
+6:{
+  concept:`<b>Разделение властей</b> — государственная власть разделена на три независимые ветви, чтобы ни одна не стала всесильной.<br><br>Аналогия: в мирной семье есть мама (законодательная — решает правила), папа (исполнительная — выполняет), и бабушка-арбитр (судебная — следит за справедливостью). Если всё делает один — это диктатура.<br><br>Три ветви: <b>законодательная</b> (Федеральное Собрание — принимает законы), <b>исполнительная</b> (Правительство — исполняет), <b>судебная</b> (суды — разрешают споры). Главное: они <b>самостоятельны</b> — одна не командует другой.`,
+  howto:`2 тезиса: 1) власть разделена на законодательную, исполнительную и судебную; органы самостоятельны; 2) государственную власть осуществляют Президент, Федеральное Собрание, Правительство, суды.`,
+  mistake:`Ошибка — перечислить только органы без упоминания принципа самостоятельности. Или написать только принцип без органов. Нужны оба тезиса. Не путай с «республиканской формой» (#7) — там про выборность, здесь про разделение.`,
+},
+7:{
+  concept:`<b>Республика</b> — форма правления, при которой главу государства выбирают, а не наследуют по крови (в отличие от монархии).<br><br>Аналогия: в монархии король — потому что его папа был королём. В республике президент — потому что его выбрали граждане. В России Президент избирается <b>на 6 лет</b>, всеобщим прямым тайным голосованием.`,
+  howto:`2 тезиса: 1) Президент РФ избирается на 6 лет всеобщим равным и прямым голосованием при тайном голосовании; 2) государственную власть осуществляют Президент, Федеральное Собрание (Совет Федерации + Государственная Дума), Правительство, суды.`,
+  mistake:`Забывают срок (6 лет) или тип голосования (всеобщее равное прямое тайное). Все четыре слова важны — без «тайного» или «прямого» могут снять балл. Не путай с «разделением властей» — там про независимость, здесь про выборность.`,
+},
+8:{
+  concept:`<b>Социальное государство</b> — государство, которое заботится о тех, кто не может позаботиться о себе сам: пенсионеры, инвалиды, безработные, многодетные семьи.<br><br>Аналогия: государство как «страховой полис» для граждан. Заболел — государство поможет. Потерял работу — выплатит пособие. Вышел на пенсию — обеспечит выплаты.<br><br>Ключевое слово в Конституции: <i>«достойная жизнь»</i> — государство обязано создавать условия, чтобы каждый мог жить достойно. Не просто выжить, а именно достойно.`,
+  howto:`3–4 тезиса: 1) политика направлена на достойную жизнь и свободное развитие; 2) охраняются труд и здоровье людей; 3) устанавливается МРОТ; 4) государственная поддержка семьи, материнства, детства, инвалидов, пожилых; 5) государственные пенсии и пособия.`,
+  mistake:`Самая частая путаница с <b>правовым государством</b> (#3)! Запомни раз и навсегда: <b>правовое = закон для всех = равенство</b>. <b>Социальное = помощь слабым = достойная жизнь</b>. «Все равны перед законом» — это правовое, не социальное!`,
+},
+9:{
+  concept:`<b>Суверенитет</b> — это полная самостоятельность государства: никакая другая страна или организация не может командовать Россией на её территории.<br><br>Три элемента суверенитета: 1) власть России распространяется на <b>всю</b> территорию (нет «не подчиняющихся» кусков); 2) Конституция и федеральные законы имеют верховенство (ни один закон субъекта, ни один договор не выше); 3) Россия обеспечивает целостность территории — не позволяет её разделить.`,
+  howto:`3 тезиса: 1) суверенитет РФ распространяется на всю её территорию; 2) Конституция и федеральные законы имеют верховенство на всей территории; 3) РФ обеспечивает целостность и неприкосновенность своей территории.`,
+  mistake:`Путают с федерализмом (#11). <b>Суверенитет</b> — государство едино и самостоятельно. <b>Федерализм</b> — государство состоит из частей (субъектов). Это разные вещи — одно не противоречит другому.`,
+},
+10:{
+  concept:`<b>Единый рынок</b> — на всей территории России действуют одинаковые экономические правила. Товар, произведённый в Сибири, можно продавать в Москве без дополнительных барьеров, пошлин или разрешений.<br><br>Аналогия: как один большой торговый центр. Внутри него нет «таможни» между этажами. Товары, деньги, услуги ходят свободно.`,
+  howto:`2 тезиса: 1) гарантируются единство экономического пространства, свободное перемещение товаров, услуг и финансовых средств, поддержка конкуренции, свобода экономической деятельности; 2) признаются и защищаются равным образом все формы собственности.`,
+  mistake:`Путают с хозяйственной инициативой (#2). <b>Единый рынок</b> — про структуру экономики страны (условия рынка). <b>Хозяйственная инициатива</b> — про право конкретного человека заниматься бизнесом.`,
+},
+11:{
+  concept:`<b>Федерация</b> — государство, состоящее из частей: субъектов. В России 89 субъектов: республики, края, области, города федерального значения, автономные области и округа.<br><br>Аналогия: Россия как конструктор LEGO. Каждый элемент (субъект) имеет свою форму (конституцию или устав, своё законодательство). Но все вместе они образуют одно государство. Ключевой принцип: все субъекты <b>равноправны</b> между собой в отношениях с федеральным центром.`,
+  howto:`3–4 тезиса: 1) состав — перечислить виды субъектов; 2) республика имеет конституцию, остальные — устав и законодательство; 3) устройство основано на государственной целостности и разграничении полномочий; 4) все субъекты между собой равноправны.`,
+  mistake:`Ошибка — написать что «субъекты независимы». Они <i>автономны</i> в своих вопросах, но не независимы. Над ними всегда Конституция РФ и федеральные законы. Не путай с суверенитетом (#9).`,
+},
+12:{
+  concept:`<b>Демократия</b> дословно: «власть народа» (греч. demos — народ, kratos — власть). В России единственный источник власти — многонациональный народ.<br><br>Аналогия: государство — это акционерное общество. Граждане — акционеры. Они нанимают управляющих (депутатов, президента) через выборы. Управляющие отчитываются перед народом.<br><br>Народ осуществляет власть двумя способами: <b>прямо</b> (референдум, выборы) и <b>через представителей</b> (Государственная Дума, губернаторы).`,
+  howto:`3–4 тезиса: 1) единственный источник власти — многонациональный народ; 2) народ осуществляет власть непосредственно и через органы государственной власти и МСУ; 3) высшее выражение власти — референдум и свободные выборы; 4) признаётся политическое многообразие и многопартийность.`,
+  mistake:`Путают с республиканской формой (#7) — там про выборность Президента. Демократия — шире: про источник власти (народ). Республика — лишь один из механизмов демократии.`,
+},
+13:{
+  concept:`<b>Светское государство</b> — церковь и государство <b>разделены</b>. Государство не управляет религией, религия не управляет государством.<br><br>Аналогия: в теократии (например, Иран) религиозные лидеры управляют государством, законы основаны на религиозных нормах. В России — нет: законы светские, суды светские, школы государственные светские. Церковь делает своё дело, государство — своё.<br><br>При этом государство гарантирует <b>свободу совести</b>: можно верить в любую религию или не верить вообще — это личное дело каждого.`,
+  howto:`3 тезиса: 1) никакая религия не может быть государственной или обязательной; 2) религиозные объединения отделены от государства и равны перед законом; 3) гарантируется свобода совести и вероисповедания — право верить или не верить.`,
+  mistake:`Путают с идеологическим многообразием (#5). <b>Светское</b> — про религию. <b>Идеологическое многообразие</b> — про политические взгляды и партии. Не пиши про партии, когда спрашивают про светское государство.`,
+},
+14:{
+  concept:`В России признаются <b>четыре формы собственности</b>: частная (твоя квартира, машина, бизнес), государственная (федеральная собственность), муниципальная (городская, районная) и иные.<br><br>Ключевое слово: <b>«равным образом»</b> — все четыре формы <i>одинаково</i> защищены законом. Государство не имеет права относиться к частной собственности хуже, чем к своей.`,
+  howto:`1–2 тезиса достаточно: <i>«В РФ признаются и защищаются равным образом частная, государственная, муниципальная и иные формы собственности»</i>. Слово «равным образом» — обязательно!`,
+  mistake:`Не путай с собственностью на землю (#15). #14 — про все виды имущества, #15 — только про землю и природные ресурсы. Если в вопросе есть слово «земля» — отвечай по #15.`,
+},
+15:{
+  concept:`Земля — особый объект собственности. По Конституции РФ земля и природные ресурсы <b>могут</b> быть в любой форме собственности — это не монополия государства.<br><br>Аналогия: в советские времена вся земля была государственной. Конституция РФ это изменила: теперь гражданин может владеть участком земли на праве частной собственности. Слово «могут» означает: это <i>разрешено</i>, но не обязательно.`,
+  howto:`1 тезис: <i>«Земля и другие природные ресурсы могут находиться в частной, государственной, муниципальной и иных формах собственности»</i>. Ключевое слово — «могут».`,
+  mistake:`Ошибка — написать что земля ДОЛЖНА быть в частной собственности или что она только государственная. Конституция говорит «могут» — любая форма допустима.`,
+},
+16:{
+  concept:`Это <b>комбинированный вопрос</b>: и про структуру рынка, и про права конкретного человека в экономике. Речь о том, что государство создало условия, в которых человек <b>свободен экономически</b>: может иметь имущество, вести бизнес, выбирать профессию.<br><br>Аналогия: государство как организатор игровой площадки. Оно создало правила (единый рынок, конкуренция), обустроило площадку (защита всех форм собственности) и дало каждому право играть (право на бизнес и профессию).`,
+  howto:`4–5 тезисов — самый «жирный» вопрос: 1) гарантируется единство экономического пространства, свобода экономической деятельности; 2) все формы собственности защищены; 3) каждый вправе иметь имущество и распоряжаться им; 4) право на свободное использование способностей для предпринимательства; 5) право свободно выбирать род деятельности и профессию.`,
+  mistake:`Пишут только про структуру рынка (единый рынок) ИЛИ только про права человека. Здесь нужны <b>оба уровня</b>. Минимум 3 тезиса разных уровней.`,
+},
+17:{
+  concept:`<b>Местное самоуправление</b> — это власть на уровне города, района, посёлка. Жители сами решают свои местные вопросы: куда поставить скамейку, как починить дорогу, где построить детский сад.<br><br>МСУ — это <b>не государственная власть</b>. Это особый уровень: ниже региональной, ниже федеральной. Органы МСУ не подчиняются губернатору или президенту в местных делах — они подчиняются жителям.`,
+  howto:`Если вопрос краткий — достаточно 1 тезиса: <i>«В РФ признаётся и гарантируется местное самоуправление»</i> (ст. 12). Если просят раскрыть — смотри #43.`,
+  mistake:`Не называй МСУ «государственной властью» — это специально другой уровень. По Конституции МСУ выделено отдельно от государственной власти.`,
+},
+18:{
+  concept:`<b>Равенство прав</b> — никто не может быть ущемлён в правах из-за своего происхождения, национальности, религии, языка или социального положения.<br><br>Аналогия: в очереди к врачу все ждут одинаково — и богатый, и бедный, и чечен, и русский, и православный, и мусульманин. Конституция запрещает делать исключения по этим признакам. Отдельно гарантируется равенство мужчин и женщин.`,
+  howto:`2 тезиса: 1) запрещаются любые формы ограничения прав по признакам социальной, расовой, национальной, языковой или религиозной принадлежности; 2) мужчина и женщина имеют равные права и свободы и равные возможности для их реализации.`,
+  mistake:`Путают с правовым государством (#3) — там «все равны перед законом» (общий принцип). Здесь — запрет конкретных форм дискриминации по 5 признакам. Разный уровень конкретики.`,
+},
+19:{
+  concept:`<b>Свобода мысли и слова</b> — никто не может заставить тебя думать или говорить определённым образом. Нельзя принудить человека публично отречься от своих взглядов или, наоборот, объявить о поддержке чего-либо.<br><br>Аналогия: ты не обязан кричать «ура» на митинге. Тебя не могут заставить подписать декларацию с мнением, с которым ты не согласен. Твои мысли — твоя собственность.`,
+  howto:`1–2 тезиса: 1) <i>«Никто не может быть принужден к выражению своих мнений и убеждений или отказу от них»</i>; 2) гарантируется свобода мысли и слова.`,
+  mistake:`Не пиши, что «можно говорить что угодно» — у свободы слова есть ограничения (нельзя призывать к насилию и т.д.). Конституция гарантирует именно <b>свободу от принуждения</b> к выражению мнений.`,
+},
+20:{
+  concept:`<b>Достоинство личности</b> — каждый человек ценен сам по себе, вне зависимости от того, кто он. Государство обязано это признавать.<br><br>Три уровня охраны: 1) ничто не может быть основанием для «умаления» (унижения) достоинства — ни бедность, ни судимость, ни болезнь; 2) запрет пыток и жестокого обращения — даже к преступнику нельзя относиться как к нечеловеку; 3) нельзя без согласия проводить медицинские опыты — даже ради науки.`,
+  howto:`3 тезиса: 1) ничто не может быть основанием для умаления достоинства; 2) никто не должен подвергаться пыткам, насилию, жестокому обращению; 3) никто не может без добровольного согласия быть подвергнут медицинским или научным опытам.`,
+  mistake:`Путают с правами в сфере безопасности (#31). Достоинство — это не физическая безопасность, а <b>человеческое достоинство</b>. Акцент на запрете унижения и пыток, а не на праве на жизнь.`,
+},
+21:{
+  concept:`<b>Неприкосновенность жилища</b> — твой дом — твоя крепость. Никто не может войти к тебе без твоего разрешения.<br><br>Аналогия: представь, что к тебе домой пришла полиция и говорит «мы проверим». Ты имеешь право спросить: <i>у вас есть судебное решение?</i> Или закон, прямо разрешающий вход? Нет? Тогда они не могут войти. Но есть два законных исключения: федеральный закон прямо разрешил ИЛИ есть решение суда.`,
+  howto:`1 тезис: <i>«Никто не вправе проникать в жилище против воли проживающих в нём лиц иначе как в случаях, установленных федеральным законом, или на основании судебного решения»</i>.`,
+  mistake:`Не пиши просто «жилище неприкосновенно» — обязательно укажи два <b>законных исключения</b>: федеральный закон ИЛИ решение суда. Без исключений ответ неполный.`,
+},
+22:{
+  concept:`Конституция описывает <b>архитектуру власти</b>: кто осуществляет государственную власть, на каких принципах, какие органы и на каком уровне.<br><br>Три уровня: 1) принцип — разделение на три ветви, самостоятельность органов; 2) федеральный уровень — Президент, Федеральное Собрание, Правительство, суды; 3) региональный уровень — каждый субъект сам создаёт свои органы власти.`,
+  howto:`3 тезиса: 1) власть разделена на три ветви, органы самостоятельны; 2) федеральные органы: Президент + ФС (СФ и ГД) + Правительство + суды; 3) в субъектах — образуемые ими органы.`,
+  mistake:`Это не то же самое, что «разделение властей» (#6). #6 — про принцип. #22 — про конкретную организацию: какие органы, на каком уровне. Здесь важно назвать все органы и не забыть про субъекты.`,
+},
+23:{
+  concept:`Конституцию 2020 года называют «социально-ценностной» — в ней прописаны не только права и нормы, но и <b>ценности</b>: что важно для России как общества.<br><br>Среди закреплённых ценностей: права человека и гражданский мир, историческая память и патриотизм, семья и детство, российская культура и многообразие культур народов. Конституция стала «кодексом ценностей», а не только правовым документом.`,
+  howto:`3–4 тезиса — каждый про отдельную ценность: 1) ценность прав и свобод человека, гражданского мира; 2) историческая память, патриотизм, семья; 3) российская культура и многообразие культур; 4) социальный характер государства.`,
+  mistake:`Редкий вопрос — не путай с социальным государством (#8). #8 — про конкретные социальные гарантии (пенсии, пособия). #23 — про <b>ценности</b>, закреплённые в тексте Конституции как таковой.`,
+},
+24:{
+  concept:`Дети — особый приоритет государственной политики. Это не просто слова: Конституция 2020 года специально прописала, что государство создаёт условия для <b>развития детей</b> и берёт на себя роль родителей для сирот.<br><br>Четыре аспекта: 1) материнство и детство под защитой; 2) государство — «родитель» для сирот и детей без попечения; 3) условия для всестороннего развития (духовного, нравственного, интеллектуального, физического); 4) воспитание патриотизма в детях — государственная задача.`,
+  howto:`3–4 тезиса: 1) материнство, детство и семья под защитой государства; 2) государство берёт обязанности родителей для детей без попечения; 3) создаёт условия для всестороннего развития детей и воспитания патриотизма; 4) забота о детях — право и обязанность родителей.`,
+  mistake:`Путают с «семьёй» (#25). #24 — про детей как <b>государственный приоритет</b>. #25 — про <b>взаимные обязанности</b> в семье (родители ↔ дети). Разные акценты.`,
+},
+25:{
+  concept:`Конституция закрепляет <b>взаимные обязательства</b> внутри семьи: государство защищает семью, родители обязаны воспитывать детей, а когда дети вырастают — они обязаны заботиться о стареющих родителях.<br><br>Это «треугольник»: государство → семья (защита), родители → дети (воспитание), взрослые дети → нетрудоспособные родители (забота).`,
+  howto:`3 тезиса: 1) материнство, детство и семья под защитой государства; 2) забота о детях, их воспитание — равное право и обязанность родителей; 3) трудоспособные дети, достигшие 18 лет, должны заботиться о нетрудоспособных родителях.`,
+  mistake:`Не забудь третий тезис — про обязанность детей заботиться о родителях. Его часто пропускают, а он конкретный и экзаменаторы его любят. Возраст — 18 лет, именно «трудоспособные».`,
+},
+26:{
+  concept:`Это про <b>экономические права человека</b> — не условия рынка (как #10 и #16), а именно права конкретной личности: иметь имущество, заниматься бизнесом, выбирать профессию.<br><br>Аналогия: государство дало тебе «экономическую свободу». Ты можешь купить квартиру и она будет твоей. Можешь открыть кофейню. Можешь выбрать — работать поваром или программистом. Никто не заставит тебя работать там, где ты не хочешь.`,
+  howto:`3 тезиса: 1) каждый вправе иметь имущество в собственности и распоряжаться им; 2) право на свободное использование способностей для предпринимательства; 3) право свободно распоряжаться способностями к труду, выбирать род деятельности и профессию.`,
+  mistake:`Не путай с «единым рынком» и «условиями для бизнеса» (#2, #10, #16). Там — про структуру экономики государства. Здесь — про <b>права человека</b> как экономического субъекта.`,
+},
+27:{
+  concept:`<b>Собственник</b> — это человек, который ИМЕЕТ что-то, ПОЛЬЗУЕТСЯ этим и РАСПОРЯЖАЕТСЯ этим по своему усмотрению. Конституция защищает все эти три правомочия.<br><br>Важно: собственника нельзя просто так лишить имущества. Только по решению суда. Даже государство не может забрать твою квартиру без судебного решения. Плюс: право иметь землю в частной собственности.`,
+  howto:`4 тезиса: 1) каждый вправе иметь имущество и распоряжаться им; 2) граждане вправе иметь в частной собственности землю; 3) право частной собственности охраняется законом; 4) никто не может быть лишён имущества иначе как по решению суда.`,
+  mistake:`Не забудь последний тезис — «только по решению суда». Это самое конкретное и ценное. Эксперты его замечают.`,
+},
+28:{
+  concept:`<b>Трудовые права</b> — права человека как <b>работника</b>: право выбирать профессию (не крепостничество), право на справедливую зарплату без дискриминации, право работать в безопасных условиях.<br><br>Аналогия: работодатель не может платить тебе меньше только потому что ты женщина или приезжий. Не может заставить работать без вентиляции и защитных средств. Не может принудить работать в определённой профессии.`,
+  howto:`3 тезиса: 1) право свободно распоряжаться способностями к труду, выбирать род деятельности и профессию; 2) право на вознаграждение за труд без какой бы то ни было дискриминации; 3) право на труд в условиях, отвечающих требованиям безопасности и гигиены.`,
+  mistake:`«Вознаграждение за труд без дискриминации» — не только про деньги, но про равенство. Путают с правом на зарплату вообще. Здесь акцент именно на отсутствии дискриминации при оплате.`,
+},
+29:{
+  concept:`Жизнь непредсказуема: можно потерять работу, заболеть, стать инвалидом. Конституция гарантирует: в таких <b>трудных ситуациях</b> государство не бросит.<br><br>Ключевые «трудные ситуации»: безработица, болезнь, инвалидность, потеря кормильца, необходимость воспитания детей. Плюс — право на бесплатную юридическую помощь, если человек оказался в трудном положении.`,
+  howto:`3 тезиса: 1) право на защиту от безработицы; 2) гарантируется социальное обеспечение в случае болезни, инвалидности, потери кормильца, для воспитания детей; 3) право на квалифицированную юридическую помощь, в ряде случаев — бесплатно.`,
+  mistake:`Путают с социальным государством (#8) — там про политику в целом. Здесь про <b>конкретные ситуации</b>: что именно гарантируется, когда у человека беда. Детализация важна.`,
+},
+30:{
+  concept:`<b>Достойная жизнь</b> = трудовые права + социальная защита вместе. Это вопрос о том, что Конституция в комплексе гарантирует не просто выживание, а приличный уровень жизни.<br><br>Три составляющих достойной жизни: справедливая оплата труда, защита от безработицы, пенсионное и социальное обеспечение по возрасту и в случае болезни.`,
+  howto:`3 тезиса: 1) право на вознаграждение за труд без дискриминации; 2) право на защиту от безработицы; 3) социальное обеспечение по возрасту, при болезни, инвалидности, потере кормильца.`,
+  mistake:`Это пересекается с #8, #28, #29. Если в вопросе слово «достойные условия жизни» — бери тезисы именно из этого набора. Не пиши про МРОТ или охрану труда — это другие карточки.`,
+},
+31:{
+  concept:`Права «от рождения» — те, которые принадлежат человеку просто потому что он человек. Государство их не «дарит» — оно обязано их признавать.<br><br>Самые базовые: <b>жизнь</b> (право просто существовать), <b>свобода</b> (нельзя произвольно арестовать), <b>неприкосновенность личности</b> (нельзя бить, задерживать без основания), <b>частная жизнь</b> (никто не копается в твоих делах без разрешения), <b>достоинство</b> (нельзя унижать).`,
+  howto:`4 тезиса: 1) достоинство охраняется государством; 2) право на жизнь; 3) право на свободу и личную неприкосновенность; 4) право на неприкосновенность частной жизни, семейную тайну, защиту чести и доброго имени.`,
+  mistake:`Не путай с «личным благополучием» (#32). Личная безопасность — про <b>угрозы</b> (жизнь, свобода, неприкосновенность). Личное благополучие — про <b>комфорт</b> (жилище, труд).`,
+},
+32:{
+  concept:`<b>Личное благополучие</b> — это комфорт и защита личного пространства. Три составляющих: физическая свобода (нельзя произвольно задержать), жилищная неприкосновенность (нельзя ворваться домой), достойные условия труда (безопасная работа и справедливая зарплата).`,
+  howto:`3 тезиса: 1) право на свободу и личную неприкосновенность; 2) жилище неприкосновенно — нельзя войти без закона или решения суда; 3) право на труд в безопасных условиях и вознаграждение без дискриминации.`,
+  mistake:`Граница с #31 размытая. Ориентируйся на слова задания: «безопасность» → #31, «благополучие» → #32. В #32 обязательно включи неприкосновенность жилища.`,
+},
+33:{
+  concept:`Конституция даёт права <b>во всех сферах жизни</b>. Человек — не только работник и налогоплательщик. Он политический участник, экономический субъект и духовная личность одновременно.<br><br>Схема: <b>Политическая сфера</b> → выборы, референдум. <b>Экономическая сфера</b> → труд, предпринимательство. <b>Духовная сфера</b> → образование, творчество, вера, мысль.`,
+  howto:`По одному тезису из КАЖДОЙ сферы (минимум 3): 1) Политическая: право избирать и участвовать в референдуме; 2) Экономическая: право свободно выбирать профессию и труд; 3) Духовная: свобода мысли, творчества, вероисповедания или образование.`,
+  mistake:`Нельзя взять три права из одной сферы — обязательно нужны все три. Эксперты смотрят на разнообразие. Назови сферу словом: «Политическая:», «Экономическая:», «Духовная:».`,
+},
+34:{
+  concept:`Люди имеют <b>разные виды потребностей</b>: биологические (еда, здоровье, природа), социальные (общение, труд, семья), духовные (образование, вера, творчество). Конституция закрепляет права для удовлетворения каждого из этих видов.<br><br>Это похоже на пирамиду Маслоу: внизу биологические нужды, выше — социальные, на вершине — духовные.`,
+  howto:`По одному тезису из каждого вида — И ОБЯЗАТЕЛЬНО НАЗВАТЬ ВИД: «Биологические потребности: …», «Социальные потребности: …», «Духовные потребности: …». Без названия вида ответ не засчитают!`,
+  mistake:`<b>Самая частая роковая ошибка</b>: написать три права, не назвав виды потребностей. Эксперты снимают баллы. Слова «биологические», «социальные», «духовные» обязательны. Учи формулировку наизусть!`,
+},
+35:{
+  concept:`Россия — <b>многонациональная страна</b> (193 народа по переписи). Конституция гарантирует, что культура каждого народа сохраняется и развивается, а не поглощается «большинством».<br><br>Три аспекта: 1) культура — уникальное наследие, государство её охраняет; 2) право каждого на родной язык; 3) равенство прав независимо от национальности и языка.`,
+  howto:`3 тезиса: 1) культура — уникальное наследие многонационального народа, поддерживается государством; 2) право на пользование родным языком, свободный выбор языка общения, обучения и творчества; 3) государство гарантирует равенство прав независимо от национальности и языка.`,
+  mistake:`Путают с идеологическим многообразием (#5) — там про политику и взгляды. Здесь строго про <b>культуру и национальности</b>. Не пиши про партии или идеологию.`,
+},
+36:{
+  concept:`<b>Мировоззрение</b> — это твоя система взглядов на мир: религиозные убеждения, политические взгляды, жизненные ценности. Конституция защищает право <b>самому</b> формировать это мировоззрение без давления государства.<br><br>Три гарантии: 1) нет обязательной идеологии (государство не навязывает взгляды); 2) нельзя принудить к выражению мнений (ты не обязан «разоблачать» своих убеждений); 3) свобода совести — можешь верить во что угодно или не верить ни во что.`,
+  howto:`3 тезиса: 1) никакая идеология не может быть государственной или обязательной; 2) никто не может быть принуждён к выражению мнений или отказу от них; 3) гарантируется свобода совести и вероисповедания.`,
+  mistake:`Не путай с идеологическим многообразием (#5) — там про политическую систему (партии, объединения). Здесь про <b>внутренний мир конкретного человека</b> и его право формировать свои взгляды.`,
+},
+37:{
+  concept:`<b>Духовное развитие</b> = всё, что питает душу и разум: вера, образование, творчество, культура, свобода мысли. Конституция гарантирует право на каждое из этих измерений.<br><br>Пять «каналов» духовного развития: вера и совесть, образование (в том числе бесплатное), все виды творчества (литература, наука, искусство), свобода мысли, участие в культурной жизни.`,
+  howto:`3–5 тезисов: 1) свобода совести и вероисповедания; 2) право на образование; 3) свобода литературного, художественного, научного, технического творчества — интеллектуальная собственность охраняется; 4) свобода мысли и слова; 5) право на участие в культурной жизни и доступ к культурным ценностям.`,
+  mistake:`Путают с #36 (мировоззрение) и #38 (только образование). #37 — самый широкий из духовных вопросов. Включи несколько разных аспектов, не только образование.`,
+},
+38:{
+  concept:`Образование — <b>особое право</b>, у него три уровня с разными условиями: 1) дошкольное, общее и среднее профессиональное — <b>бесплатно и общедоступно</b> в государственных учреждениях; 2) высшее — <b>бесплатно, но только на конкурсной основе</b> (не всем, а тем, кто прошёл конкурс).<br><br>Право на образование — одно из фундаментальных. Без образования нельзя полноценно участвовать в жизни общества.`,
+  howto:`3 тезиса: 1) каждый имеет право на образование; 2) гарантируются общедоступность и бесплатность дошкольного, основного общего и среднего профессионального образования; 3) каждый вправе на <b>конкурсной основе</b> бесплатно получить высшее образование в государственном или муниципальном учреждении.`,
+  mistake:`Нельзя написать просто «высшее образование бесплатно». Обязательно «на <b>конкурсной основе</b>». Без этих слов — ошибка. Это ключевое ограничение.`,
+},
+39:{
+  concept:`Даже если человек совершил преступление — у него сохраняются права. Конституция защищает права тех, кто <b>уже осуждён</b>.<br><br>Три гарантии: 1) нельзя судить дважды за одно и то же преступление (принцип non bis in idem); 2) доказательства, полученные с нарушением закона, недопустимы (нельзя пытать для получения признания); 3) право на пересмотр приговора и право на помилование.`,
+  howto:`3 тезиса: 1) никто не может быть повторно осуждён за одно и то же преступление; 2) при осуществлении правосудия не допускаются доказательства, полученные с нарушением закона; 3) каждый осуждённый имеет право на пересмотр приговора и право просить о помиловании.`,
+  mistake:`Дети часто не знают этот вопрос — он кажется странным. Запомни: <b>права есть у всех</b>, даже у преступников. Не путай с презумпцией невиновности (#1) — там про того, кому ещё не вынесен приговор.`,
+},
+40:{
+  concept:`<b>Гражданство</b> — устойчивая правовая связь человека и государства. Три главных принципа: 1) гражданство единое (нет «москвичей» и «питерцев» с разными правами); 2) все граждане имеют одинаковые права и обязанности; 3) нельзя лишить гражданства принудительно — это право, которое нельзя отобрать.`,
+  howto:`3 тезиса: 1) гражданство РФ единое и равное независимо от оснований приобретения; 2) каждый гражданин обладает всеми правами и свободами и несёт равные обязанности; 3) гражданин РФ не может быть лишён гражданства или права его изменить.`,
+  mistake:`Путают с суверенитетом (#9). Суверенитет — про государство и его власть. Гражданство — про связь конкретного человека с государством.`,
+},
+41:{
+  concept:`<b>Управление государством</b> — это не только выборы. Конституция даёт три инструмента: 1) избирать (голосовать за кандидатов); 2) быть избранным (самому стать депутатом, главой); 3) государственная служба (работать чиновником — все граждане имеют равный доступ).<br><br>Аналогия: государство как корабль. Ты можешь 1) выбирать капитана, 2) сам стать капитаном, 3) работать в команде.`,
+  howto:`3 тезиса: 1) право избирать в органы государственной власти и МСУ, участвовать в референдуме; 2) право быть избранным; 3) равный доступ к государственной службе.`,
+  mistake:`Путают с политическими правами вообще (#42). #41 — строго про управление: выборы + госслужба. #42 — шире: ещё митинги и обращения. Если в вопросе «управление государством» — отвечай по #41.`,
+},
+42:{
+  concept:`<b>Политическая активность</b> — это не только голосовать. Конституция даёт право участвовать в политике разными способами: выборы, митинги, обращения в органы власти.<br><br>Четыре формы: 1) выборы и референдум (формальное участие); 2) быть избранным (активная позиция); 3) митинги и демонстрации (уличная политика); 4) обращения в органы (бюрократическая форма).`,
+  howto:`3–4 тезиса: 1) право избирать и участвовать в референдуме; 2) право быть избранным; 3) право собираться мирно без оружия, проводить митинги, демонстрации, шествия, пикетирование; 4) право обращаться лично или коллективно в государственные органы.`,
+  mistake:`Митинги и обращения часто забывают. А «мирно без оружия» — важная деталь в тезисе про собрания, её надо включать.`,
+},
+43:{
+  concept:`<b>Местное самоуправление</b> подробно: граждане сами управляют своими местными делами — чинят дороги, строят детские сады, управляют муниципальной собственностью. Без согласования с губернатором.<br><br>МСУ работает через: 1) прямые формы (референдум, выборы); 2) выборные органы (городская дума, глава муниципалитета). Структуру органов определяет само население — не центр.`,
+  howto:`3 тезиса: 1) МСУ обеспечивает самостоятельное решение населением вопросов местного значения, управление муниципальной собственностью; 2) осуществляется через референдум, выборы, другие формы прямого волеизъявления; 3) осуществляется в муниципальных образованиях, структура органов определяется населением самостоятельно.`,
+  mistake:`Ключевое слово — «самостоятельно» и «местного значения». Это не государственная власть — отдельный институт. Нельзя сказать «МСУ подчиняется губернатору».`,
+},
+44:{
+  concept:`<b>Гражданское общество</b> — это сфера жизни, которая существует <b>независимо от государства</b>: бизнес, партии, НКО, церкви, профсоюзы. Конституция создаёт условия для этой независимой жизни.<br><br>Четыре опоры гражданского общества: 1) свободный рынок; 2) свобода идей и партий (идеологическое и политическое многообразие); 3) независимые объединения (религиозные, общественные); 4) светскость (церковь не управляет государством и наоборот).`,
+  howto:`4 тезиса: 1) свобода экономической деятельности, конкуренция; 2) идеологическое многообразие, политическое многообразие и многопартийность; 3) общественные объединения равны перед законом; 4) РФ — светское государство, религия отделена.`,
+  mistake:`Сложный вопрос — нужно показать <b>несколько измерений</b>: экономику, идеологию, политику И религию. Только одна тема — не полный ответ.`,
+},
+45:{
+  concept:`Взаимоотношения — это <b>двусторонняя связь</b>: у человека есть права ПЕРЕД государством (что государство ему должно) И обязанности ПЕРЕД государством (что он должен государству).<br><br>Это как договор: государство даёт гражданину избирательные права, доступ к госслужбе — гражданин платит налоги, защищает Отечество, соблюдает законы.`,
+  howto:`Нужны обе стороны: Права (3 тезиса): избирать, быть избранным, равный доступ к госслужбе. Обязанности (2–3 тезиса): защищать Отечество, платить налоги, сохранять природу.`,
+  mistake:`Написать только права ИЛИ только обязанности — неполный ответ. Слово «взаимоотношения» требует показать обе стороны. Без обязанностей не засчитают.`,
+},
+46:{
+  concept:`Конституция не только даёт права — она устанавливает <b>обязанности</b>. Это то, что гражданин <b>должен делать</b> для общества и государства.<br><br>Список обязанностей: 1) защищать Отечество (воинская служба); 2) платить налоги и сборы; 3) сохранять природу и окружающую среду; 4) родители — обеспечивать детям образование; 5) взрослые дети — заботиться о нетрудоспособных родителях; 6) беречь культурное и историческое наследие.`,
+  howto:`3–4 обязанности из списка. Проверь формулировки: «обязаны <b>защищать</b> Отечество» (не «служить в армии»), «обязаны <b>сохранять природу</b>», «обязаны <b>платить</b> налоги».`,
+  mistake:`Не путай права и обязанности. Это только обязанности — то, что человек ДОЛЖЕН. Если написал право — это ошибка. Проверяй: «обязан» — значит обязанность.`,
+},
+};
+
+// Применяем патч к DATA
+DATA.forEach(d=>{
+  if(EXPLAIN[d.id]){
+    d.explain=EXPLAIN[d.id];
+  }
+});
+// ═══ STATE ═══
+const S={
+  xp:+localStorage.getItem('x23')||0,
+  known:new Set(JSON.parse(localStorage.getItem('k23')||'[]')),
+  bossHP:JSON.parse(localStorage.getItem('b23')||'{}'),
+  streak:+localStorage.getItem('s23')||0,
+  total:+localStorage.getItem('t23')||0,
+  achs:new Set(JSON.parse(localStorage.getItem('a23')||'[]')),
+  lastMode:'fc',
+};
+DATA.forEach(d=>{if(!(d.id in S.bossHP))S.bossHP[d.id]=3});
+const LVLS=[
+  [0,'Новобранец'],[150,'Студент'],[350,'Знаток'],[700,'Эрудит'],
+  [1200,'Аналитик'],[2000,'Юрист'],[3200,'Эксперт'],[5000,'Профессор'],[8000,'Легенда']
+];
+function getLv(xp){let l=0;for(let i=0;i<LVLS.length;i++)if(xp>=LVLS[i][0])l=i;return l}
+function getNxt(xp){const l=getLv(xp);return l<LVLS.length-1?LVLS[l+1][0]:null}
+function save(){localStorage.setItem('x23',S.xp);localStorage.setItem('k23',JSON.stringify([...S.known]));localStorage.setItem('b23',JSON.stringify(S.bossHP));localStorage.setItem('s23',S.streak);localStorage.setItem('t23',S.total);localStorage.setItem('a23',JSON.stringify([...S.achs]))}
+
+function updateHdr(){
+  const lv=getLv(S.xp),nx=getNxt(S.xp);
+  document.getElementById('lvlTxt').textContent='Ур.'+(lv+1)+' '+LVLS[lv][1];
+  document.getElementById('xpTxt').textContent=S.xp+(nx?' / '+nx:'')+' XP';
+  const pct=nx?Math.round((S.xp-LVLS[lv][0])/(nx-LVLS[lv][0])*100):100;
+  document.getElementById('xpFill').style.width=pct+'%';
+  document.getElementById('hStreak').textContent=S.streak;
+  document.getElementById('hKnown').textContent=S.known.size;
+  document.getElementById('topFill').style.width=(S.known.size/DATA.length*100)+'%';
+}
+function addXP(n,el){
+  const prev=getLv(S.xp);S.xp+=n;
+  const cur=getLv(S.xp);
+  if(cur>prev)tryAch('lv'+(cur+1),'Уровень '+(cur+1)+': '+LVLS[cur][1],'Новый ранг! 🎓');
+  save();updateHdr();
+  const f=document.getElementById('xpf');f.textContent='+'+n+' XP';
+  if(el){const r=el.getBoundingClientRect();f.style.left=(r.left+r.width/2-20)+'px';f.style.top=(r.top-10)+'px'}
+  else{f.style.left='50%';f.style.top='30%'}
+  f.classList.remove('pop');void f.offsetWidth;f.classList.add('pop');
+}
+function checkAchs(){
+  const n=S.known.size,dead=DATA.filter(d=>S.bossHP[d.id]<=0).length;
+  if(S.total>=1)tryAch('f1','Первый шаг!','Первый правильный ответ');
+  if(S.streak>=5)tryAch('s5','Серия 5 🔥','5 правильных подряд!');
+  if(S.streak>=10)tryAch('s10','Серия 10! 🔥🔥','10 правильных подряд!');
+  if(n>=10)tryAch('k10','Десятка!','10 карточек выучено');
+  if(n>=25)tryAch('k25','Четверть!','25 карточек выучено');
+  if(n>=46)tryAch('k46','ВСЕ ВЫУЧЕНЫ! 🏆','Ты настоящая легенда');
+  if(dead>=1)tryAch('b1','Первый босс!','Один побеждён');
+  if(dead>=46)tryAch('b46','НЕПОБЕДИМЫЙ!','Все 46 боссов уничтожены!!!');
+}
+function tryAch(id,name,desc){if(!S.achs.has(id)){S.achs.add(id);save();showAch(name,desc)}}
+function showAch(name,desc){document.getElementById('achN').textContent=name;document.getElementById('achD').textContent=desc;const a=document.getElementById('ach');a.classList.add('show');setTimeout(()=>a.classList.remove('show'),3500)}
+
+// ═══ NAV ═══
+let curScreen='home';
+function goto(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('sc-'+id).classList.add('active');
+  document.querySelectorAll('.bnav-item').forEach(b=>b.classList.remove('active'));
+  const map={'home':'bn-home','browse':'bn-browse','fc':'bn-fc','quiz':'bn-quiz','modes':'bn-modes'};
+  if(map[id])document.getElementById(map[id]).classList.add('active');
+  curScreen=id;
+  if(id==='home')renderDash();
+  if(id==='browse')renderBrowse();
+  window.scrollTo(0,0);updateHdr();
+}
+function renderDash(){
+  document.getElementById('dashSG').innerHTML=`
+    <div class="sc"><div class="n" style="color:var(--gold)">${DATA.length}</div><div class="l">Всего</div></div>
+    <div class="sc"><div class="n" style="color:var(--green)">${S.known.size}</div><div class="l">Выучено</div></div>
+    <div class="sc"><div class="n" style="color:var(--red)">${DATA.length-S.known.size}</div><div class="l">Осталось</div></div>
+    <div class="sc"><div class="n" style="color:var(--blue)">${Math.round(S.known.size/DATA.length*100)}%</div><div class="l">Прогресс</div></div>
+    <div class="sc"><div class="n" style="color:var(--purple)">${DATA.filter(d=>S.bossHP[d.id]<=0).length}</div><div class="l">Боссы</div></div>
+    <div class="sc"><div class="n" style="color:var(--orange)">${S.streak}</div><div class="l">Серия</div></div>`;
+}
+
+// ═══ UTILS ═══
+function shuf(a){const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
+function norm(s){return s.toLowerCase().replace(/ё/g,'е').replace(/[^а-яёa-z0-9\s]/g,'').trim()}
+function fuzzy(a,b){const na=norm(a),nb=norm(b);if(na===nb||na.includes(nb)||nb.includes(na))return true;let d=0;for(let i=0;i<Math.min(na.length,nb.length);i++)if(na[i]!==nb[i])d++;return d<=2&&Math.max(na.length,nb.length)>=4}
+function ping(ok){try{const ac=new AudioContext(),o=ac.createOscillator(),g=ac.createGain();o.connect(g);g.connect(ac.destination);o.frequency.value=ok?660:200;o.type=ok?'sine':'sawtooth';g.gain.setValueAtTime(.25,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.3);o.start();o.stop(ac.currentTime+.3)}catch(e){}}
+
+// SMART DISTRACTORS: сначала из confusable, потом случайные
+function getDistractors(d,n){
+  const conf=(d.confusable||[]).map(id=>DATA.find(x=>x.id===id)).filter(Boolean);
+  const shufConf=shuf(conf);
+  const rest=shuf(DATA.filter(x=>x.id!==d.id&&!d.confusable?.includes(x.id)));
+  const pool=[...shufConf,...rest];
+  return pool.slice(0,n).map(x=>x.points[0]);
+}
+
+// ═══ BROWSE ═══
+let bCat='все';
+function makeFr(containerId,cats,onSelect){
+  const el=document.getElementById(containerId);el.innerHTML='';
+  cats.forEach(c=>{
+    const b=document.createElement('button');b.className='fb'+(c.v===bCat?' active':'');
+    b.textContent=c.l;b.onclick=()=>{bCat=c.v;el.querySelectorAll('.fb').forEach(x=>x.classList.remove('active'));b.classList.add('active');renderBrowse()};
+    el.appendChild(b);
+  });
+}
+function renderBrowse(){
+  const q=(document.getElementById('srch')||{}).value?.toLowerCase()||'';
+  const items=DATA.filter(d=>{
+    if(bCat!=='все'&&d.cat!==bCat)return false;
+    if(!q)return true;
+    return d.title.toLowerCase().includes(q)||(d.alias||'').toLowerCase().includes(q)||d.points.some(p=>p.toLowerCase().includes(q));
+  });
+  document.getElementById('bSub').textContent=items.length+'/'+DATA.length;
+  const el=document.getElementById('bList');el.innerHTML='';
+  if(!items.length){el.innerHTML='<div class="empty">Ничего не найдено</div>';return}
+  items.forEach(d=>{
+    const div=document.createElement('div');div.className='bi'+(S.known.has(d.id)?' known':'');div.id='bi'+d.id;
+    const confNames=(d.confusable||[]).map(id=>{const x=DATA.find(y=>y.id===id);return x?'#'+id+' '+x.title.slice(0,35):'';}).filter(Boolean).join('; ');
+    div.innerHTML=`<div class="bi-top">
+      <span class="bnum">#${d.id}</span>
+      <div style="flex:1"><div class="bq">${d.title}</div>${d.alias?`<div style="font-size:.65rem;color:var(--t3);margin-top:3px">${d.alias}</div>`:''}</div>
+      <span class="bcat">${d.cat==='составные'?'📌':'📋'}</span>
+      <span class="bchev">▾</span>
+    </div>
+    <div class="bexp" id="bx${d.id}">
+      <div class="bexp-inner">
+        <div class="explain-box">
+          <h4>🧠 Что это такое</h4>
+          <div class="explain-section explain-text">${d.explain.concept||d.explain.what||''}</div>
+        </div>
+        <div class="explain-box" style="background:rgba(34,211,160,.05);border-color:rgba(34,211,160,.2)">
+          <h4 style="color:var(--green)">📝 Как отвечать на ЕГЭ</h4>
+          <div class="explain-section explain-text">${d.explain.howto||d.explain.tip||''}</div>
+        </div>
+        ${(d.explain.mistake)?`<div class="explain-box" style="background:rgba(251,146,60,.05);border-color:rgba(251,146,60,.2)"><h4 style="color:var(--orange)">⚠️ Типичная ошибка</h4><div class="explain-section explain-text">${d.explain.mistake}</div></div>`:''}
+        ${confNames?`<div class="explain-box" style="background:rgba(248,113,113,.04);border-color:rgba(248,113,113,.18)"><h4 style="color:var(--red)">😵 Часто путают с</h4><div class="explain-section explain-text">${confNames}</div></div>`:''}
+        <div class="ans-h">Ответ (формулировки из Конституции)</div>
+        ${d.points.map(p=>`<div class="pt">${p}</div>`).join('')}
+        <div class="bi-actions">
+          ${S.known.has(d.id)?`<button class="bi-btn bi-btn-uk" onclick="event.stopPropagation();bToggle(${d.id})">❌ Убрать из выученных</button>`:`<button class="bi-btn bi-btn-k" onclick="event.stopPropagation();bToggle(${d.id})">✅ Отметить как выученное</button>`}
+        </div>
+      </div>
+    </div>`;
+    div.addEventListener('click',()=>{
+      const exp=document.getElementById('bx'+d.id);const open=exp.classList.contains('open');
+      document.querySelectorAll('.bexp.open').forEach(x=>x.classList.remove('open'));
+      document.querySelectorAll('.bi.open').forEach(x=>x.classList.remove('open'));
+      if(!open){exp.classList.add('open');div.classList.add('open')}
+    });
+    el.appendChild(div);
+  });
+}
+function bToggle(id){if(S.known.has(id)){S.known.delete(id)}else{S.known.add(id);addXP(10)}save();updateHdr();renderBrowse()}
+function initBrowse(){
+  makeFr('bFr',[{v:'все',l:'Все ('+DATA.length+')'},{v:'составные',l:'📌 Составные'},{v:'прочие',l:'📋 Прочие'}],()=>{});
+}
+
+// ═══ FLASHCARDS ═══
+let fcDeck=[],fcIdx=0,fcFlip=false,fcCat='все';
+let fcTx=0,fcTy=0,fcDrag=false;
+function initFC(){
+  goto('fc');S.lastMode='fc';
+  makeFr('fcFr',[{v:'все',l:'Все'},{v:'составные',l:'📌 Составные'},{v:'прочие',l:'📋 Прочие'}],(c)=>{fcCat=c;resetFC()});
+  document.getElementById('fcFr').querySelector('.fb').classList.add('active');
+  resetFC();
+}
+function resetFC(){let pool=DATA;if(fcCat!=='все')pool=pool.filter(d=>d.cat===fcCat);fcDeck=shuf(pool);fcIdx=0;renderFC()}
+function renderFC(){
+  if(!fcDeck.length)return;
+  const d=fcDeck[fcIdx];fcFlip=false;
+  document.getElementById('fcInner').classList.remove('flip');
+  document.getElementById('fcTag').textContent=d.cat==='составные'?'📌 Составной':'📋 Прочие';
+  document.getElementById('fcTagB').textContent='#'+d.id;
+  document.getElementById('fcQ').textContent=d.title;
+  document.getElementById('fcAlias').textContent=d.alias||'';
+  document.getElementById('fcAns').innerHTML=d.points.map(p=>`<div class="pt">${p}</div>`).join('');
+  document.getElementById('fcCtr').textContent=(fcIdx+1)+'/'+fcDeck.length+(S.known.has(d.id)?' ✅':'');
+  document.getElementById('fcSub').textContent=(DATA.length-S.known.size)+' осталось';
+}
+function flipFC(){fcFlip=!fcFlip;document.getElementById('fcInner').classList.toggle('flip',fcFlip)}
+function fcStep(d){fcIdx=(fcIdx+d+fcDeck.length)%fcDeck.length;renderFC()}
+function fcMark(v){
+  const d=fcDeck[fcIdx];
+  if(v){S.known.add(d.id);S.total++;S.streak++;addXP(10);checkAchs()}
+  else{S.known.delete(d.id);S.streak=0}
+  save();updateHdr();fcStep(1);
+}
+// swipe
+const scene=()=>document.getElementById('fcScene');
+let sx=0,sy=0,dragging=false;
+document.addEventListener('DOMContentLoaded',()=>{
+  const sc=document.getElementById('fcScene');
+  sc.addEventListener('touchstart',e=>{if(e.touches.length!==1)return;sx=e.touches[0].clientX;sy=e.touches[0].clientY;dragging=true},{passive:true});
+  sc.addEventListener('touchend',e=>{
+    if(!dragging)return;dragging=false;
+    const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;
+    if(Math.abs(dx)>Math.abs(dy)&&Math.abs(dx)>50){if(dx>0)fcMark(true);else fcMark(false)}
+    else if(Math.abs(dy)<30&&Math.abs(dx)<30)flipFC();
+  },{passive:true});
+});
+
+// ═══ QUIZ ═══
+let qItems=[],qIdx=0,qOk=0,qBad=0,qOnlyUnk=false;
+function initQuiz(onlyUnk=false){
+  qOnlyUnk=onlyUnk;S.lastMode='quiz';
+  let pool=onlyUnk?DATA.filter(d=>!S.known.has(d.id)):DATA;
+  if(pool.length<2){alert(pool.length===0?'🎉 Все выучено!':'Нужно хотя бы 2 карточки');return}
+  qItems=shuf(pool).slice(0,Math.min(20,pool.length));qIdx=0;qOk=0;qBad=0;
+  goto('quiz');renderQProg();renderQ();
+}
+function renderQProg(){document.getElementById('qProg').innerHTML=qItems.map((_,i)=>`<div class="qd${i<qIdx?' ok':qIdx===i?' cur':''}"></div>`).join('');document.getElementById('qSub').textContent=(qIdx+1)+'/'+qItems.length}
+function renderQ(){
+  if(qIdx>=qItems.length){showResult(qOk,qBad,qItems.length,'quiz');return}
+  const d=qItems[qIdx];
+  document.getElementById('qTtl').textContent=d.title;
+  const correct=d.points[Math.floor(Math.random()*d.points.length)];
+  const wrongs=getDistractors(d,3);
+  const opts=shuf([correct,...wrongs]);
+  const el=document.getElementById('qOpts');el.innerHTML='';
+  opts.forEach(o=>{
+    const b=document.createElement('button');b.className='opt';b.textContent=o;
+    b.onclick=evt=>{
+      document.querySelectorAll('#qOpts .opt').forEach(x=>x.disabled=true);
+      const ok=o===correct;
+      if(ok){b.classList.add('ok');qOk++;S.total++;S.streak++;S.known.add(d.id);addXP(15,b);ping(true)}
+      else{b.classList.add('bad');qBad++;S.streak=0;document.querySelectorAll('#qOpts .opt').forEach(x=>{if(x.textContent===correct)x.classList.add('show')});ping(false)}
+      const fb=document.getElementById('qFb');fb.className='qfb show '+(ok?'ok':'bad');
+      fb.innerHTML=ok?`✅ Верно!`:`❌ Ошибка. Правильный выделен.<div class="qfb-explain"><strong>📖 Запомни:</strong> ${d.explain.concept?d.explain.concept.replace(/<[^>]+>/g,' ').slice(0,200)+'…':d.explain.mistake||d.explain.tip}</div>`;
+      document.getElementById('qNext').classList.add('show');
+      save();updateHdr();checkAchs();renderQProg();
+    };
+    el.appendChild(b);
+  });
+  document.getElementById('qFb').className='qfb';
+  document.getElementById('qNext').classList.remove('show');
+}
+function nextQ(){qIdx++;renderQProg();renderQ()}
+
+// ═══ MATCH ═══
+let mtRnd=0,mtSets=[],mtSel=null,mtDone=0,mtTotal=0,mtErr=0;
+function initMatch(){goto('match');S.lastMode='match';
+  const sets=[];shuf([...DATA]).forEach((d,i)=>{const s=Math.floor(i/4);if(!sets[s])sets[s]=[];if(sets[s].length<4)sets[s].push(d)});
+  mtSets=sets.filter(s=>s.length>=2);mtRnd=0;mtDone=0;mtTotal=0;mtErr=0;renderMatchRound();
+}
+function renderMatchRound(){
+  if(mtRnd>=mtSets.length){showResult(mtTotal,mtErr,mtTotal+mtErr,'match');return}
+  const pairs=mtSets[mtRnd];mtSel=null;mtDone=0;
+  document.getElementById('mtSub').textContent='Раунд '+(mtRnd+1)+'/'+mtSets.length;
+  document.getElementById('mtInfo').textContent='✅ '+mtTotal+' совпадений · ❌ '+mtErr+' ошибок';
+  const qs=shuf([...pairs]),as=shuf([...pairs]);
+  let html='';
+  qs.forEach((_,i)=>{
+    html+=`<div class="mt-pair">
+      <div class="mcell q-cell" data-id="${qs[i].id}" data-side="q" onclick="mtClick(this)">${qs[i].title.slice(0,70)}${qs[i].title.length>70?'…':''}</div>
+      <div class="mcell" data-id="${as[i].id}" data-side="a" onclick="mtClick(this)">${as[i].points[0].slice(0,90)}${as[i].points[0].length>90?'…':''}</div>
+    </div>`;
+  });
+  document.getElementById('mtGrid').innerHTML=html;
+}
+function mtClick(el){
+  if(el.classList.contains('matched'))return;
+  if(!mtSel){document.querySelectorAll('.mcell.selected').forEach(x=>x.classList.remove('selected'));el.classList.add('selected');mtSel=el;return}
+  if(mtSel===el){el.classList.remove('selected');mtSel=null;return}
+  if(mtSel.dataset.side===el.dataset.side){el.classList.add('selected');mtSel.classList.remove('selected');mtSel=el;return}
+  const ok=mtSel.dataset.id===el.dataset.id;
+  if(ok){
+    [mtSel,el].forEach(x=>x.classList.add('matched'));mtDone++;mtTotal++;S.total++;S.streak++;addXP(20);ping(true);checkAchs();save();updateHdr();
+    document.getElementById('mtInfo').textContent='✅ '+mtTotal+' совпадений · ❌ '+mtErr+' ошибок';
+    if(mtDone>=mtSets[mtRnd].length)setTimeout(()=>{mtRnd++;renderMatchRound()},600);
+  }else{
+    [mtSel,el].forEach(x=>{x.classList.add('wrong');setTimeout(()=>x.classList.remove('wrong','selected'),500)});
+    mtErr++;S.streak=0;ping(false);updateHdr();
+    document.getElementById('mtInfo').textContent='✅ '+mtTotal+' совпадений · ❌ '+mtErr+' ошибок';
+  }
+  mtSel=null;
+}
+
+// ═══ TYPING ═══
+let tpItems=[],tpIdx=0,tpOk=0,tpBad=0;
+function initType(){goto('type');S.lastMode='type';tpItems=shuf([...DATA]);tpIdx=0;tpOk=0;tpBad=0;renderType()}
+function renderType(){
+  if(tpIdx>=tpItems.length){showResult(tpOk,tpBad,tpItems.length,'type');return}
+  const d=tpItems[tpIdx];
+  document.getElementById('tpSub').textContent=(tpIdx+1)+'/'+tpItems.length+' · ✅'+tpOk+' ❌'+tpBad;
+  document.getElementById('tpQ').textContent=d.title;
+  document.getElementById('tpNxt').style.display='none';
+  const parts=d.fill.t.split('___');
+  let html='';
+  parts.forEach((p,i)=>{
+    html+=p.replace(/\n/g,'<br>');
+    if(i<parts.length-1){const w=d.fill.b[i]||'';const sz=Math.max(w.length+3,10);html+=`<input class="blank-inp" data-ans="${encodeURIComponent(w)}" style="width:${sz}ch" placeholder="${'_'.repeat(Math.min(w.length,8))}" autocomplete="off" autocorrect="off" spellcheck="false">`}
+  });
+  document.getElementById('tpText').innerHTML=html;
+  document.querySelector('.blank-inp')?.focus();
+}
+function checkType(){
+  const inps=document.querySelectorAll('.blank-inp');let ok=0;
+  inps.forEach(inp=>{
+    const ans=decodeURIComponent(inp.dataset.ans);
+    if(fuzzy(inp.value,ans)){inp.classList.add('correct');inp.classList.remove('wrong');ok++}
+    else{inp.classList.add('wrong');inp.classList.remove('correct')}
+  });
+  if(ok===inps.length){tpOk++;S.total++;S.streak++;addXP(25);ping(true);checkAchs();save();updateHdr()}
+  else{tpBad++;S.streak=0;ping(false);updateHdr()}
+  document.getElementById('tpNxt').style.display='inline-block';
+}
+function revealType(){document.querySelectorAll('.blank-inp').forEach(inp=>{inp.value=decodeURIComponent(inp.dataset.ans);inp.classList.add('revealed');inp.classList.remove('correct','wrong')});document.getElementById('tpNxt').style.display='inline-block'}
+function nextType(){tpIdx++;renderType()}
+
+// ═══ BOSS ═══
+let bossActive=null,bossCurCorrect=null,bossCurD=null;
+function initBoss(){goto('boss');S.lastMode='boss';renderBGrid();launchBoss()}
+function renderBGrid(){
+  const dead=DATA.filter(d=>S.bossHP[d.id]<=0).length;
+  document.getElementById('bsSub').textContent=dead+'/'+DATA.length+' уничтожено';
+  document.getElementById('bGrid').innerHTML=DATA.map(d=>{
+    const hp=S.bossHP[d.id]||0;const cls=hp<=0?'dead':hp===1?'hurt':'alive';
+    const cur=bossActive===d.id?' cur':'';
+    return `<div class="bcell ${cls}${cur}" title="${d.title}"><div class="bcell-name">${d.title.slice(0,30)}</div><div class="bcell-hp">${hp>0?'❤️'.repeat(hp)+'🖤'.repeat(3-hp):'💀'}</div></div>`;
+  }).join('');
+}
+function launchBoss(){
+  const alive=DATA.filter(d=>S.bossHP[d.id]>0);
+  if(!alive.length){document.getElementById('bArena').innerHTML='<div style="text-align:center;padding:32px"><div style="font-size:2rem">🏆</div><div style="color:var(--gold);font-weight:700;margin-top:10px">Все боссы побеждены!</div></div>';checkAchs();return}
+  const d=shuf(alive)[0];bossActive=d.id;renderBGrid();renderBossQ(d);
+}
+function renderBossQ(d){
+  document.getElementById('bName').textContent='💀 '+d.title.slice(0,45)+(d.title.length>45?'…':'');
+  const hp=S.bossHP[d.id];
+  document.getElementById('bHP').textContent='❤️'.repeat(hp)+'🖤'.repeat(3-hp);
+  document.getElementById('bQ').textContent=d.title;
+  bossCurD=d;
+  const correct=d.points[Math.floor(Math.random()*d.points.length)];
+  bossCurCorrect=correct;
+  const wrongs=getDistractors(d,3);
+  const el=document.getElementById('bOpts');el.innerHTML='';
+  shuf([correct,...wrongs]).forEach(o=>{
+    const b=document.createElement('button');b.className='opt';b.textContent=o;
+    b.onclick=evt=>{
+      document.querySelectorAll('#bOpts .opt').forEach(x=>x.disabled=true);
+      const ok=o===correct;
+      if(ok){b.classList.add('ok');S.bossHP[d.id]--;S.total++;S.streak++;addXP(30,b);ping(true);if(S.bossHP[d.id]<=0){S.known.add(d.id);checkAchs()}}
+      else{b.classList.add('bad');S.streak=0;document.querySelectorAll('#bOpts .opt').forEach(x=>{if(x.textContent===correct)x.classList.add('show')});ping(false)}
+      const fb=document.getElementById('bFb');fb.className='qfb show '+(ok?'ok':'bad');
+      const hp=S.bossHP[d.id];
+      fb.innerHTML=ok?(hp<=0?'💥 БОСС УНИЧТОЖЕН! +30 XP':'✅ Попадание! Жизней: '+hp):`❌ Промах! <div class="qfb-explain"><strong>Запомни:</strong> ${d.explain.tip}</div>`;
+      document.getElementById('bNext').classList.add('show');
+      save();renderBGrid();updateHdr();
+    };
+    el.appendChild(b);
+  });
+  document.getElementById('bFb').className='qfb';
+  document.getElementById('bNext').classList.remove('show');
+}
+function nextBoss(){launchBoss()}
+
+// ═══ SURVIVAL ═══
+let svItems=[],svIdx=0,svLives=3,svOk=0,svStreak=0;
+function initSurvival(){goto('survival');S.lastMode='survival';svItems=shuf([...DATA]);svIdx=0;svLives=3;svOk=0;svStreak=0;renderSVHud();renderSV()}
+function renderSVHud(){
+  document.getElementById('svLives').textContent='❤️'.repeat(svLives)+'🖤'.repeat(3-svLives);
+  document.getElementById('svStrk').innerHTML='🔥 Серия: <b>'+svStreak+'</b>';
+  document.getElementById('svFill').style.width=Math.min(svStreak/10*100,100)+'%';
+  document.getElementById('svSub').textContent=(svIdx+1)+'/'+svItems.length;
+}
+function renderSV(){
+  if(svIdx>=svItems.length||svLives<=0){showResult(svOk,svIdx-svOk,svIdx,'survival');return}
+  const d=svItems[svIdx];
+  document.getElementById('svQ').textContent=d.title;
+  const correct=d.points[Math.floor(Math.random()*d.points.length)];
+  const wrongs=getDistractors(d,3);
+  const el=document.getElementById('svOpts');el.innerHTML='';
+  shuf([correct,...wrongs]).forEach(o=>{
+    const b=document.createElement('button');b.className='opt';b.textContent=o;
+    b.onclick=()=>{
+      document.querySelectorAll('#svOpts .opt').forEach(x=>x.disabled=true);
+      const ok=o===correct;
+      if(ok){b.classList.add('ok');svOk++;svStreak++;S.total++;S.streak++;S.known.add(d.id);addXP(20,b);ping(true);checkAchs();save()}
+      else{b.classList.add('bad');svLives--;svStreak=0;S.streak=0;document.querySelectorAll('#svOpts .opt').forEach(x=>{if(x.textContent===correct)x.classList.add('show')});ping(false)}
+      const fb=document.getElementById('svFb');fb.className='qfb show '+(ok?'ok':'bad');
+      fb.innerHTML=ok?('✅ Верно! Серия: '+svStreak):'❌ Неверно! Жизней: '+svLives+(svLives<=0?'<br><strong>Игра окончена!</strong>':'');
+      document.getElementById('svNext').classList.add('show');
+      renderSVHud();updateHdr();
+    };
+    el.appendChild(b);
+  });
+  document.getElementById('svFb').className='qfb';
+  document.getElementById('svNext').classList.remove('show');
+}
+function nextSV(){if(svLives<=0){showResult(svOk,svIdx-svOk,svIdx,'survival');return}svIdx++;renderSVHud();renderSV()}
+
+// ═══ SPRINT ═══
+let spItems=[],spIdx=0,spOk=0,spBad=0,spTimer=null,spTL=30,spRev=false;
+function initSprint(){goto('sprint');S.lastMode='sprint';spItems=shuf([...DATA]);spIdx=0;spOk=0;spBad=0;renderSP()}
+function renderSP(){
+  if(spIdx>=spItems.length){showResult(spOk,spBad,spItems.length,'sprint');return}
+  const d=spItems[spIdx];
+  document.getElementById('spSub').textContent=(spIdx+1)+'/'+spItems.length+' · ✅'+spOk+' ❌'+spBad;
+  document.getElementById('spQ').textContent=d.title+(d.alias?' ('+d.alias+')':'');
+  document.getElementById('spAns').className='sp-ans';
+  document.getElementById('spAns').innerHTML=d.points.map(p=>`<div class="pt">${p}</div>`).join('');
+  document.getElementById('spRevBtn').style.display='block';
+  document.getElementById('spKnown').style.display='none';
+  spRev=false;spStartTimer();
+}
+function spStartTimer(){clearInterval(spTimer);spTL=30;spUpdateT();spTimer=setInterval(()=>{spTL--;spUpdateT();if(spTL<=0){clearInterval(spTimer);spReveal()}},1000)}
+function spUpdateT(){
+  document.getElementById('tNum').textContent=spTL;
+  const off=131.9*(1-spTL/30);
+  const p=document.getElementById('tProg');p.style.strokeDashoffset=off;
+  p.style.stroke=spTL>10?'var(--gold)':spTL>5?'var(--orange)':'var(--red)';
+}
+function spReveal(){if(spRev)return;spRev=true;clearInterval(spTimer);document.getElementById('spAns').classList.add('show');document.getElementById('spRevBtn').style.display='none';document.getElementById('spKnown').style.display='grid'}
+function spMark(v){clearInterval(spTimer);if(v){spOk++;S.total++;S.streak++;S.known.add(spItems[spIdx].id);addXP(15);ping(true);checkAchs()}else{spBad++;S.streak=0;ping(false)}save();updateHdr();spIdx++;renderSP()}
+
+// ═══ RESULTS ═══
+function showResult(ok,bad,total,mode){
+  const pct=Math.round(ok/Math.max(total,1)*100);
+  document.getElementById('resScore').textContent=pct+'%';
+  document.getElementById('resLbl').textContent=pct>=90?'🔥 Отлично, ты лучший!':pct>=70?'👍 Хорошо! Ещё чуть-чуть':pct>=50?'💪 Неплохо, повторяй!':'📚 Нужно больше практики';
+  document.getElementById('resBreak').innerHTML=`<div class="rbi"><div class="n g">${ok}</div><div class="l">Верно</div></div><div class="rbi"><div class="n r">${bad}</div><div class="l">Ошибок</div></div><div class="rbi"><div class="n b">${S.xp}</div><div class="l">XP</div></div>`;
+  goto('results');
+}
+function restartLast(){const m=S.lastMode;if(m==='quiz')initQuiz(qOnlyUnk);else if(m==='match')initMatch();else if(m==='type')initType();else if(m==='boss')initBoss();else if(m==='survival')initSurvival();else if(m==='sprint')initSprint();else initFC()}
+
+// ═══ INIT ═══
+initBrowse();updateHdr();renderDash();
+</script>
+</body>
+</html>
